@@ -89,6 +89,7 @@ export function buildCatalog(repos, { official = new Map(), users = new Map(), p
       official: Boolean(listed),
       basedOn,
       stars: r.stars,
+      forks: r.forks,
       license: r.license,
       version: r.version,
       lastRelease: r.lastRelease,

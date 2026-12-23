@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { activeQuarters, assess, authority, maintainers, responsiveness, WEIGHTS } from '../src/score.mjs';
+import { assess, authority, consistency, maintainers, responsiveness, WEIGHTS } from '../src/score.mjs';
 import { attributeCommits, buildCatalog, iconUrl, parseManifest, pulse } from '../src/catalog.mjs';
 import { completeHistory, createClient, fetchRepos, fetchUsers, normalize } from '../src/github.mjs';
 
@@ -9,7 +9,7 @@ const NOW = Date.parse('2026-12-23T00:00:00Z');
 const ago = (days) => new Date(NOW - days * 864e5).toISOString();
 const at = (...days) => days.map(ago);
 const repo = (extra) => ({
-  createdAt: ago(1000), repo: 'a/b', url: 'https://github.com/a/b', stars: 10, archived: false, fork: false,
+  createdAt: ago(1000), repo: 'a/b', url: 'https://github.com/a/b', stars: 10, forks: 2, archived: false, fork: false,
   commits: at(10, 40, 70), threads: [], lastRelease: ago(30),
   manifest: 'displayName: B\ntype: middleware\n', ...extra,
 });
@@ -33,20 +33,41 @@ test('status thresholds', () => {
   assert.equal(assess(repo({ commits: [] }), NOW).status, 'abandoned');
 });
 
-test('responsiveness ignores own, old and very recent issues', () => {
+test('responsiveness ignores own, old and very recent requests', () => {
   const threads = [
-    issue(30, { maintainerReplied: true }), issue(40), issue(2),
-    issue(900), issue(50, { association: 'OWNER' }),
+    issue(30, { maintainerReplied: true }), issue(40), issue(2), issue(900), issue(50, { association: 'OWNER' }),
   ];
-  assert.deepEqual(responsiveness(threads, NOW), { total: 2, answered: 1, ratio: 0.5 });
-  assert.equal(responsiveness([], NOW).ratio, null);
+  const { total, answered, ratio } = responsiveness(threads, NOW);
+  assert.deepEqual([total, answered], [2, 1]);
+  assert.ok(ratio > 0.2 && ratio < 0.3);
+  assert.equal(responsiveness([], NOW).ratio, 0);
 });
 
-test('ignoring issues lowers the score, having none does not', () => {
+test('answers count more when they are many and recent', () => {
+  const answered = (days, n) => responsiveness(Array.from({ length: n }, () => issue(days, { maintainerReplied: true })), NOW).ratio;
+  assert.ok(answered(30, 15) > 0.85 && answered(30, 1) < 0.4);
+  assert.ok(answered(30, 5) > answered(700, 5));
+});
+
+test('nobody asking earns no points, being ignored is flagged', () => {
   const none = assess(repo(), NOW);
   const ignoring = assess(repo({ threads: [issue(30), issue(40), issue(50)] }), NOW);
-  assert.ok(ignoring.score < none.score);
-  assert.ok(ignoring.flags.includes('ignores-issues'));
+  const helping = assess(repo({ threads: [30, 40, 50].map((d) => issue(d, { maintainerReplied: true })) }), NOW);
+  assert.equal(none.parts.responsiveness, 0);
+  assert.ok(helping.score > none.score && ignoring.score <= none.score);
+  assert.deepEqual([none.flags, ignoring.flags], [[], ['ignores-issues']]);
+});
+
+test('old commits fade', () => {
+  const at20 = (from) => assess(repo({ commits: [ago(1), ...Array.from({ length: 20 }, (_, i) => ago(from + i))] }), NOW).parts.commits;
+  assert.ok(at20(10) > at20(700) + 20);
+});
+
+test('a one-person project without users ranks below an adopted one', () => {
+  const commits = Array.from({ length: 49 }, (_, i) => ago(5 + i * 7));
+  const solo = assess(repo({ createdAt: ago(530), stars: 0, forks: 0, commits }), NOW);
+  const adopted = assess(repo({ createdAt: ago(530), stars: 60, forks: 12, commits, threads: Array.from({ length: 8 }, () => issue(60, { maintainerReplied: true })) }), NOW);
+  assert.ok(solo.score < 55 && adopted.score - solo.score > 20);
 });
 
 test('manifest parsing', () => {
@@ -124,11 +145,11 @@ test('official plugins with the manifest in a subfolder are kept', () => {
 });
 
 test('Dependabot commits and pull requests are ignored', () => {
-  const pr = (login) => ({ author: { login }, authorAssociation: 'NONE', createdAt: ago(50), mergedAt: null, comments: { nodes: [] } });
+  const pr = (login, type = 'User') => ({ author: { login, __typename: type }, authorAssociation: 'NONE', createdAt: ago(50), mergedAt: null, comments: { nodes: [] } });
   const r = normalize({
     nameWithOwner: 'a/b', releases: { nodes: [] }, refs: { nodes: [] },
     openIssues: { totalCount: 0 }, openPulls: { totalCount: 2 }, issues: { nodes: [] },
-    pullRequests: { nodes: [pr('dependabot'), pr('traefiker'), pr('ana')] },
+    pullRequests: { nodes: [pr('dependabot', 'Bot'), pr('renovate', 'Bot'), pr('traefiker'), pr('ana')] },
     defaultBranchRef: { target: { history: { pageInfo: { hasNextPage: false }, nodes: [
       { committedDate: ago(1), author: { name: 'dependabot[bot]', user: null } },
       { committedDate: ago(500), author: { name: 'Ana', user: { login: 'ana' } } },
@@ -168,10 +189,10 @@ test('only root version tags count as releases', () => {
 });
 
 test('steady maintenance beats a burst of the same size', () => {
-  const steady = Array.from({ length: 40 }, (_, i) => ago(5 + i * 18));
+  const steady = Array.from({ length: 40 }, (_, i) => ago(5 + i * 27));
   const burst = Array.from({ length: 40 }, (_, i) => ago(5 + i * 0.5));
-  assert.equal(activeQuarters(steady, NOW), 8);
-  assert.equal(activeQuarters(burst, NOW), 1);
+  assert.equal(consistency(steady, NOW).quarters, 12);
+  assert.equal(consistency(burst, NOW).quarters, 1);
   assert.ok(assess(repo({ commits: steady }), NOW).score - assess(repo({ commits: burst }), NOW).score >= 15);
 });
 

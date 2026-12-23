@@ -10,14 +10,15 @@ export const THRESHOLDS = {
 };
 
 export const WEIGHTS = {
-  consistency: 20, // quarters with commits, out of the last 8
-  recency: 20,
+  consistency: 20,
   responsiveness: 20,
+  recency: 15,
   lifetime: 10,
   commits: 10,
+  stars: 10,
+  forks: 5,
   authority: 5,
   release: 5,
-  stars: 10,
 };
 
 const MAINTAINER = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
@@ -27,12 +28,25 @@ const daysSince = (date, now) => (date ? Math.max(0, (now - Date.parse(date)) / 
 /** 1 up to `full` days, falling linearly to 0 at `zero` days. */
 const decay = (days, full, zero) => (days === null ? 0 : clamp((zero - days) / (zero - full)));
 
-const QUARTERS = 8;
+const QUARTERS = 12;
+/** Old activity fades: it is worth half after `halfLife` days. */
+const fade = (days, halfLife) => 0.5 ** (days / halfLife);
 
-/** How many of the last 8 quarters (2 years) had commits. A burst counts once. */
-export function activeQuarters(dates, now) {
-  const quarters = dates.map((d) => Math.floor(daysSince(d, now) / (365 / 4)));
-  return new Set(quarters.filter((q) => q < QUARTERS)).size;
+/** Which of the last 12 quarters (3 years) had commits. A burst counts once. */
+export function consistency(dates, now) {
+  const active = new Set(dates.map((d) => Math.floor(daysSince(d, now) / (365 / 4))));
+  let sum = 0;
+  let max = 0;
+  let quarters = 0;
+  for (let q = 0; q < QUARTERS; q++) {
+    const weight = fade(q * (365 / 4), 730);
+    max += weight;
+    if (active.has(q)) {
+      sum += weight;
+      quarters++;
+    }
+  }
+  return { quarters, ratio: sum / max };
 }
 
 /** The people behind a plugin: up to 3 accounts, each with at least 10% of its own commits. */
@@ -67,25 +81,38 @@ export function authority(people, users, repo, now) {
   return weight ? sum / weight : null;
 }
 
-/** Share of outside issues/PRs that a maintainer answered. Null when there is no evidence. */
+/**
+ * How well outside users are answered. Recent requests weigh more, and two unanswered ones are
+ * assumed, so a plugin nobody asks about gets nothing and a single answer is not full marks.
+ */
 export function responsiveness(threads, now) {
-  const relevant = threads.filter((t) => {
-    if (MAINTAINER.has(t.association)) return false;
-    return daysSince(t.createdAt, now) <= THRESHOLDS.responseWindowDays;
-  });
-  const answered = relevant.filter((t) => t.merged || t.maintainerReplied);
-  const ignored = relevant.filter(
-    (t) => !answered.includes(t) && daysSince(t.createdAt, now) > THRESHOLDS.graceDays,
-  );
-  const total = answered.length + ignored.length;
-  return { total, answered: answered.length, ratio: total ? answered.length / total : null };
+  let total = 0;
+  let answered = 0;
+  let weights = 0;
+  let sum = 0;
+  for (const t of threads) {
+    const days = daysSince(t.createdAt, now);
+    if (MAINTAINER.has(t.association) || days > THRESHOLDS.responseWindowDays) continue;
+    const ok = t.merged || t.maintainerReplied;
+    if (!ok && days <= THRESHOLDS.graceDays) continue;
+    const weight = fade(days, 365);
+    total++;
+    weights += weight;
+    if (ok) {
+      answered++;
+      sum += weight;
+    }
+  }
+  return { total, answered, ratio: sum / (weights + 2) };
 }
 
 export function assess(repo, now) {
   const lastCommit = repo.commits[0] ?? null;
   const commitDays = daysSince(lastCommit, now);
   const releaseDays = daysSince(repo.lastRelease, now);
-  const quarters = activeQuarters(repo.commits, now);
+  const steady = consistency(repo.commits, now);
+  const fadedCommits = repo.commits.reduce((sum, d) => sum + fade(daysSince(d, now), 365), 0);
+  const log = (n, full) => clamp(Math.log10(n + 1) / Math.log10(full + 1));
   const response = responsiveness(repo.threads, now);
 
   // Time under maintenance in this repository, not the age of an inherited history.
@@ -102,13 +129,14 @@ export function assess(repo, now) {
 
   const parts = {
     recency: decay(commitDays, 90, THRESHOLDS.abandonedDays),
-    responsiveness: response.ratio ?? 0.5, // nobody asked: neither good nor bad
+    responsiveness: response.ratio,
     lifetime: clamp(lifetimeDays / 1095),
-    commits: clamp(Math.log10(repo.commits.length + 1) / 2),
-    consistency: quarters / QUARTERS,
+    commits: log(fadedCommits, 100),
+    consistency: steady.ratio,
     authority: repo.authority ?? 0.5, // unknown accounts: neither good nor bad
     release: decay(releaseDays, 180, 1095),
-    stars: clamp(Math.log10(repo.stars + 1) / 3),
+    stars: log(repo.stars, 1000),
+    forks: log(repo.forks, 100),
   };
   let score = Object.entries(parts).reduce((sum, [k, v]) => sum + v * WEIGHTS[k], 0);
   if (status === 'dormant') score = Math.min(score, 50);
@@ -116,7 +144,7 @@ export function assess(repo, now) {
   if (status === 'archived') score = Math.min(score, 5);
 
   const flags = [];
-  if (response.total >= 3 && response.ratio < 0.34) flags.push('ignores-issues');
+  if (response.total >= 3 && response.answered / response.total < 0.34) flags.push('ignores-issues');
   if (!repo.lastRelease) flags.push('no-release');
   if (repo.stars >= 50 && ['dormant', 'abandoned', 'archived'].includes(status)) {
     flags.push('popular-but-stale');
@@ -128,7 +156,7 @@ export function assess(repo, now) {
     flags,
     lastCommit,
     ownCommits: repo.commits.length,
-    activeQuarters: quarters,
+    activeQuarters: steady.quarters,
     response: { total: response.total, answered: response.answered },
     parts: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, Math.round(v * 100)])),
   };

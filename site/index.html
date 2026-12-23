@@ -13,7 +13,7 @@
 <header>
   <button id="theme" type="button" aria-pressed="false">Dark mode</button>
   <h1>Find Traefik plugins that are <span>still alive</span></h1>
-  <p>Ranked by steady maintenance, answered issues and track record. Stars count for only 10 of 100 points. <a href="#rating">How the rating works</a></p>
+  <p>Ranked by steady maintenance, answered issues and track record. Stars and forks count for 15 of 100 points. <a href="#rating">How the rating works</a></p>
 </header>
 <main>
   <div id="bar" aria-hidden="true"></div>
@@ -36,18 +36,19 @@
 </main>
 <section id="rating">
   <h2>How the rating works</h2>
-  <p>Every plugin gets up to 100 points from eight signals. The question is whether someone is looking after it, not how popular it is. Open “Why this score” on any plugin to see its points.</p>
+  <p>Every plugin gets up to 100 points from nine signals. The question is whether someone is looking after it, not how popular it is. Open “Why this score” on any plugin to see its points.</p>
   <div class="scroll" tabindex="0" role="region" aria-label="Rating signals">
   <table>
     <thead><tr><th scope="col">Signal</th><th scope="col">Points</th><th scope="col">What it measures</th><th scope="col">Full points</th><th scope="col">No points</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Consistency</th><td class="points" data-weight="consistency">20</td><td>Quarters with at least one commit, out of the last 8. A burst of commits in one week counts as one quarter.</td><td>Commits in all 8 quarters</td><td>No commits in 2 years</td></tr>
-      <tr><th scope="row">Last commit</th><td class="points" data-weight="recency">20</td><td>Days since the latest commit on the default branch.</td><td>Within 90 days</td><td>2 years or more</td></tr>
-      <tr><th scope="row">Answers</th><td class="points" data-weight="responsiveness">20</td><td>Share of the latest issues and pull requests from outsiders that a maintainer answered or merged. Looks at up to 20 of each from the last 2 years, and allows 14 days to reply.</td><td>All answered</td><td>None answered</td></tr>
+      <tr><th scope="row">Consistency</th><td class="points" data-weight="consistency">20</td><td>Quarters with at least one commit, out of the last 12. Recent quarters weigh more, and a burst of commits in one week counts as one quarter.</td><td>Commits in all 12 quarters</td><td>No commits in 3 years</td></tr>
+      <tr><th scope="row">Answers</th><td class="points" data-weight="responsiveness">20</td><td>Issues and pull requests from outside users that a maintainer answered or merged. Looks at up to 20 of each from the last 2 years, allows 14 days to reply, and gives recent ones more weight. Those opened by apps such as Renovate do not count.</td><td>Many requests, all answered</td><td>Nobody asked, or nobody was answered</td></tr>
+      <tr><th scope="row">Last commit</th><td class="points" data-weight="recency">15</td><td>Days since the latest commit on the default branch.</td><td>Within 90 days</td><td>2 years or more</td></tr>
       <tr><th scope="row">Time maintained</th><td class="points" data-weight="lifetime">10</td><td>From the creation of the repository to its latest commit.</td><td>3 years</td><td>Brand new</td></tr>
-      <tr><th scope="row">Own commits</th><td class="points" data-weight="commits">10</td><td>Commits made in this repository. The first ones add more than the later ones.</td><td>About 100</td><td>None</td></tr>
+      <tr><th scope="row">Own commits</th><td class="points" data-weight="commits">10</td><td>Commits made in this repository. A commit is worth half after a year, a quarter after two. The first ones add more than the later ones.</td><td>About 100 recent commits</td><td>None</td></tr>
       <tr><th scope="row">Stars</th><td class="points" data-weight="stars">10</td><td>Stars on GitHub. The first ones add more than the later ones.</td><td>About 1,000</td><td>None</td></tr>
-      <tr><th scope="row">Maintainers</th><td class="points" data-weight="authority">5</td><td>Who writes the code: stars on their other projects (60%), followers (20%) and account age (20%). Covers up to 3 main authors.</td><td>Well established, or a GitHub Star</td><td>New accounts with no other projects</td></tr>
+      <tr><th scope="row">Forks</th><td class="points" data-weight="forks">5</td><td>Forks on GitHub. The first ones add more than the later ones.</td><td>About 100</td><td>None</td></tr>
+      <tr><th scope="row">Maintainers</th><td class="points" data-weight="authority">5</td><td>Who writes the code: stars on their other projects (60%), followers (20%) and account age (20%). Covers up to 3 main authors. Half the points if their accounts are unknown.</td><td>Well established, or a GitHub Star</td><td>New accounts with no other projects</td></tr>
       <tr><th scope="row">Last version</th><td class="points" data-weight="release">5</td><td>Days since the latest version tag, such as v1.2.3.</td><td>Within 6 months</td><td>3 years or more, or no version</td></tr>
     </tbody>
   </table>
@@ -58,8 +59,8 @@
       <p>Status depends only on the last commit: active up to 6 months, slow up to 1 year, dormant up to 2 years, abandoned after that. Repositories their owner has made read-only are archived, whatever their last commit. Abandoned and archived plugins are hidden by default. Whatever the signals add up to, dormant plugins get at most 50 points, abandoned 20 and archived 5.</p>
     </div>
     <div>
-      <h3>When there is no data</h3>
-      <p>If nobody has opened an issue or pull request recently, or the maintainers’ accounts are unknown, that signal gives half its points: neither good nor bad.</p>
+      <h3>Projects nobody uses yet</h3>
+      <p>Without stars, forks or questions from other people there is no sign that anyone else relies on a plugin. It can still be good, but it gets no points for those signals.</p>
     </div>
     <div>
       <h3>What is left out</h3>

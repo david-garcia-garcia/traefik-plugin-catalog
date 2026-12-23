@@ -95,11 +95,11 @@ function row(p) {
   score.title = `${p.score} of 100 points`;
   const vitals = el('dl', 'vitals', ...[
     ['Last commit', ago(p.lastCommit)],
-    ['Active quarters', `${p.activeQuarters} of 8`],
+    ['Active quarters', `${p.activeQuarters} of 12`],
     ['Release', ago(p.lastRelease)],
-    ['Answered', total ? `${answered} of ${total}` : 'no issues'],
+    ['Answered', total ? `${answered} of ${total}` : 'no requests'],
   ].map(([k, v]) => el('div', '', el('dt', '', k), el('dd', '', v))));
-  const facts = [p.status, `★ ${p.stars.toLocaleString('en')}`, `${p.ownCommits} own commits`, p.version, p.wasm && 'wasm', p.type === 'provider' && 'provider',
+  const facts = [p.status, `★ ${p.stars.toLocaleString('en')}`, `${p.forks} fork${p.forks === 1 ? '' : 's'}`, `${p.ownCommits} own commits`, p.version, p.wasm && 'wasm', p.type === 'provider' && 'provider',
     p.license !== 'NOASSERTION' && p.license, p.official && 'official catalog'].filter(Boolean).join(' · ');
   const item = el('li', 'plugin',
     el('div', 'top', icon(p), el('div', 'title', el('h2', '', link), el('div', 'repo', p.repo)), score),

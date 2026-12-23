@@ -73,11 +73,11 @@ export async function discover(graphql, now) {
   return perYear.flat();
 }
 
-const THREAD = `author { login } authorAssociation createdAt
+const THREAD = `author { __typename login } authorAssociation createdAt
   comments(first: 10) { nodes { authorAssociation } }`;
 
 const FIELDS = `
-  nameWithOwner url description isArchived isFork stargazerCount createdAt
+  nameWithOwner url description isArchived isFork stargazerCount forkCount createdAt
   licenseInfo { spdxId }
   manifest: object(expression: "HEAD:.traefik.yml") { ... on Blob { text } }
   defaultBranchRef { target { ... on Commit { history(first: 100) {
@@ -116,6 +116,7 @@ export function normalize(r) {
     archived: r.isArchived,
     fork: r.isFork,
     stars: r.stargazerCount,
+    forks: r.forkCount,
     createdAt: r.createdAt,
     license: r.licenseInfo?.spdxId ?? null,
     manifest: r.manifest?.text ?? null,
@@ -128,8 +129,9 @@ export function normalize(r) {
     openIssues: r.openIssues.totalCount,
     openPulls: r.openPulls.totalCount,
     threads: [...r.issues.nodes, ...r.pullRequests.nodes]
-      // traefiker is the official catalog's bot: its import errors are not users asking for help.
-      .filter((t) => !DEPENDABOT.test(t.author?.login ?? '') && t.author?.login !== 'traefiker')
+      // Requests opened by GitHub Apps (Renovate, github-actions...) or by the official catalog's
+      // account are not users asking for help. Agents using a personal account do count.
+      .filter((t) => t.author?.__typename !== 'Bot' && t.author?.login !== 'traefiker')
       .map(thread),
   };
 }
