@@ -1,0 +1,3802 @@
+{
+ "0xanonymeow/traefik-request-filter": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "0xanonymeow/traefik-token-auth": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "12rcu/copyheaders": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "17media/plugin-allowpath": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "1cedsoda/traefik-umami-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "1wilkens/ddnsacl": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "23deg/jwt-middleware": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "3amim/ipreroute": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "3rd1t/traefik_login_authorization": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "630383257/traefik-proxy": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "AdamEszes/traefik-custom-headers-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "AgrospAI/traefik-plugin-language-redirect": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "AlekseyBanha/traefik-redirect-plugin-go": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "AmedickSommer/traefik-modsecurity-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "ArtemUgrimov/ResponseTimeBalancer": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "AustinHellerRepo/TraefikOutboundLimiter": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Baseflow/traefik_rpthandler": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "Beanow/traefik-plugin-rawdata": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "BetterCorp/cloudflarewarp": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "Bigouden/headerguard": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "BilikoX/cloudflarewarp": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "BizAway/traefik-queryparameter2header": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "BlackDark/gatepost": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "BlackDark/test-crowdsec-bouncer-traefik-plugin": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "BlackDark/test-oidc-traefik-plugin": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "Blake-DK/crowdsec-bouncer-traefik-plugin": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "BrinkmannMi/traefik-auth-with-exceptions": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "C4mill3/kea-traefik-plugin": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "CAJIO/allowiprequest": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "CamiloManrique/traefik-url-extractor": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "CangioUni/traefik-geoblock-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "CangioUni/traefik-totp-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "Catzilla/traefik-hydrate-headers": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Catzilla/traefik-jwt-internal": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "CitronusAcademy/traefik-maintenance-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "Clarilab/keycloakopenid": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "Clasyc/tokenauth": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "ClimberJ/traefik-fail2ban-connector": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "CorySanin/honeypot-middleware": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "Cubicroots-Playground/traefik-geoip-metrics-middleware": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "CumpsD/edns0": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Cyb3r-Jak3/traefik-plugin-cloudflare": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "Cyb3r-Jak3/traefikcloudflarejwt": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "DIE-Bonn/MatomoTracking": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "Danlock/traefik-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "DataDome/module-traefik-package": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "Desuuuu/traefik-cloudflare-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Desuuuu/traefik-real-ip-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Dimoniq/jwtvalidator": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "DogAndHerDude/plugin-aheadinator": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "DoodleScheduling/traefik-bulk-redirects": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "DoodleScheduling/traefik-cf-client-ip": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "DoodleScheduling/traefik-dynamic-redirects": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "DoodleScheduling/traefik-requestid": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "DoodleScheduling/traefik-response-cookies": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "EAtrafego/traefik-ipapi-middleware": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "ELLIO-Technology/ELLIO-Traefik-Middleware-Plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "EasySolutionsIO/traefikxrequeststart": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Evocelot/traefik-lazy-serve": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "Evs91/lego-proxy": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "F0903/traefik-pve-provider": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "F0gC10ud/GeoCIDR": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "FahmiTamar/traefik-modsecurity-redirect": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Farrukhraz/headersvalidator": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Farrukhraz/jwt2headers": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Felioh/traefik-post-to-delete": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "FinalCAD/TraefikGrpcWebPlugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "FinalCAD/TraefikRegionalPlugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "FlowingSPDG/traefik-plugin-logger": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "FlowingSPDG/traefik-plugin-pick-response-json": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "FlowingSPDG/traefik-plugin-query-to-json": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "FoxxMD/traefik-rybbit-feeder": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "FoxxMD/traefik-subnet-burst": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "Frulact/traefik-plugin-secure-cookies": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "G1356/domain_converter": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "GLMONTER/crlchecker": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "GetSynapside/guard-bouncer": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "GuptaNavdeep1983/traefik-cf-containers-ondemand-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Gwojda/keycloakopenid": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "HaeMeto/traefik_dynamic_logger": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "HopopOps/traefik-rego-acl": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "Hvid/proxyHeaders": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "IP-Block-Ltd/ipblock-traefik": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "IPGeolocation/traefik-plugin-ipgeolocation": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "ITninja04/traefik-gelf-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "ImDevinC/traefik-k8s-secret-header": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "InCogNiTo124/cow-txt-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "IrshadEyvazov/go-traefik-plugin-example": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "J4NS-R/traefik-oauth-upstream": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "JSGarcia91/traefik-remove-path-prefix-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "JacobPlaster/traefik-phantom-token": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Jakob3xD/checkheaders": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "JimCronqvist/traefik-api-key-auth": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "JoaoVictorLouro/traefik-plugin-webhooks": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "JohnKiller/traefik-auth-bridge": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "JonasSchubert/traefik-allow-countries": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "JonasSchubert/traefik-block-paths": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "JoshuaBowerman/TraefikCookiePathReplacement": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Ju0x/traefik-security-txt": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "KCL-Electronics/traefik-cdn-whitelist": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "KaHooli/Traefik-plugin-cloudflare-ddns": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "KaloyanYosifov/traefik-plugin-insert-custom-header": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "Kazyini/yatmp": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "KevinGimbel/traefik-plugin-header": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "Kichiyaki/traefiktimeout": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "KizzyCode/mtlsrules-traefik-golang": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "Knight-7/addheader": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Knight-7/auth-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "KodeyThomas/traefik-oidc": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "KundS-dev/traefik-host-path-rewrite": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "LASER-Yi/traefik-drop-connection": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "LOUISINTERNET/traefik-botex-deny": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "Lambda-IT/traefik-plugin-cookie-flags": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "LaurenceJJones/password-protect-traefik-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "LecPac-Consulting/traefik-geoblock-mmdb": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "Lepkem/traefik-plugin-response-code-override": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Lightirius/traefik-auth-converter": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "LinkPhoenix/geoblock-with-geojs-io": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "LinkPhoenix/traefik-api-key-auth": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "LiquidLogicLabs/traefik-plugin-cors-regex": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "Lochnair/traefik-realclient": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "LumensGroup/add-trace-response-header": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "LumensGroup/ip-auto-block": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "LumensGroup/scanblock": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "LyuH3/traefik-plugin-check": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "LyuH3/traefik-plugin-ipblacklist": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "LyuH3/traefik-plugin-metrics": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "LyuH3/traefik-plugin-token-auth": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "METADEVS-GMBH/traefik-plugin-request-id-uuidv7": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "MGDIS/traefik-apimanager-plugin": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "MadddinTribleD/traefikaggregator": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "MarkusJx/traefik-wol": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "Maronato/traefik_geoip": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "MaxGridasoff/fail2ban": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "Medad-ai/medad-jwt-middleware": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Medzoner/traefik-plugin-cors-preflight": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "Menfre01/conditionheader": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "MichNG/traefik-cookie-extract": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "MichNG/traefik-distributed-rate-limit": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "MichNG/traefik-keycloak-auth": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "Miladbr/tlscrlchecker": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Miromani4/AdminAPI": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Miromani4/traefik-plugin-AdminAPI_WebUI": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "Morozzzko/traefik-csp-middleware": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "MrEAlderson/FritzBox-LocalRedirect": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "MrNinso/statusdonrouters": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "MuXiu1997/traefik-github-oauth-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "NETCOREXT/traefik-plugin-response-cache-control": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "NEwa-05/addlatency": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "NX211/traefik-proxmox-provider": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "NX211/traefik-webfinger": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "Nadorrano/test2": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "NavistAu/traefik-leaf-provider": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "NenoxAG/traefikrealip": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Netflix-Database/scamcatcher": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "Netsocs-Team/keycloakopenid": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "Netsocs-Team/netsocs-traefik-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "Netsocs-Team/netsocsplugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "Netsocs-Team/traefik-owasp-security": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "Netvigie/traefik-json-body-validator": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "NiklasPor/traefik-plugin-replace-query-regex": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "NovinSystemCom/identity-traefik-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "NovinSystemCom/identityplugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "NumihFrance-rennes/traefik_query_sticky": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "ONPIER-OSS/traefik-blockpath": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "OVINC-CN/TraefikRateLimiter": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "Obmondo/traefik-jwt-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Obmondo/traefikrealip": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "PHBueno/BlueGreen": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "PRIHLOP/traefik-body-rewrite": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "PandaWorker/traefik-upstream-when": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "Papercast-Limited/epoch": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "PascalMinder/geoblock": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "PatrickMi/body-forward-auth": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "PaulLeRoux142/TorBlockRedirect": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "PavloZastavnyi/headerstransformation": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Paxxs/traefik-get-real-ip": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "Paymos-labs/traefik-paymos-webhook": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "Penitence1992/traefik-ldap-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "PingThingsIO/traefik-jwt-group-access": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "PingThingsIO/traefik-jwt-headers": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Pival81/keycloakopenid": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "PongDev/traefikbodytransform": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "PseudoResonance/cloudflarewarp": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "PseudoResonance/traefik-advanced-ip-filter": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "PseudoResonance/traefikerrorreplace": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "R3dByt3/plugin-requesturl": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "RSS3-Network/gatewayflowcontroller": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "RainbowsHouse/siding": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "Rajabalian/ipclient": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Rau-N/DomainSentinel": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "Rau-N/traefik-plugin-dev-container-template": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "Ridecell/traefik-token-checker": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "RiskIdent/traefik-remoteaddr-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "RiskIdent/traefik-tls-headers-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "RouNNdeL/tmp-auth-proxy": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "RouxAntoine/reproxied": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "Rukopet/traefik-warp": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "SKarajic/letsencrypt_allowlist": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "SchmitzDan/traefik-plugin-cookie-path-prefix": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "SchmitzDan/traefik-plugin-proxy-cookie": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "SchmitzDan/traefik-plugin-redirect-location": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Sensedia/traefik-plugin-decompress": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "SergioFloresG/corsmiddleware": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "SergioFloresG/pantrypath": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "ShaunVyxw/my_plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Shoggomo/traefik_dynamic_public_whitelist": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "SimpaiX-net/traefik-guard": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Sipioteo/traefik-mcpbouncer": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "SiteFoundryOrg/traefik-metrics-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "SneaksAndData/traefik-map-status-code": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "Softlabs22/traefik-geoip2-full": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "SpaceCafe/traefik-hrwkey": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "Spakl-io/shorty": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Sqcows/pages-server": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "Strelix/sandbox-traefik-middleware": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "SwanHubX/req-preprocess": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "SwissDataScienceCenter/cookiefilter": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "T0ut4t1s/traefik-geoblock-asn": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "TRIMM/redirects-traefik-middleware": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "TRIMM/traefik-maintenance": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Thijmen/traefik-query-parameters-middleware": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "Thijmen/traefik-remove-query-parameters-by-regex": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "TicketGenieIO/plugin_forwardedauth": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "ToolsLib/cloudflarewarp": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "Traceableai/traceableai_traefik_plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Treblle/TreblleTraefikPluginGo": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "TreyWW/traefik-plugin-original-host-header": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "TritonNET/ha-auth-middleware": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "Uscreen-video/traefik-plugin-rewritehost": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "VanagaS/charset-converter": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "VanagaS/preflight-custom-headers": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Vandebron/traefik-cloudflare-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "Vandebron/traefik-keycloak": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "Wafris/wafris-traefik": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "WagnerPMC/reverseguard": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "WalterP/traefik-mtls-check-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "WebConcern/traefikclassifier": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "Weheba/headervalidator": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "Wicked-Sick-Ltd/traefik-laravel-forge": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "XciD/traefik-plugin-rewrite-headers": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "Xe/traefik-x-http-version": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "Xu-pixel/rewrite-request-body": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "ZeroGachis/traefik-auth-middleware": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "ZeroGachis/traefik-block-terminated-clients": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "ZeroGachis/traefik-magic-jwt": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "ZeroGachis/traefik-oauth": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "ZeroGachis/traefik-request-id": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "aarlint/pathauth": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "abcdef434/query_sticky": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "achaveztematica/traefik-jwt-dynamic-redirect": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "acouvreur/sablier": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "acouvreur/traefik-modsecurity-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "acouvreur/traefik-ondemand-plugin": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "adyanth/header-transform": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "adyanth/traefik-container-manager": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "agence-gaya/traefik-plugin-blockuseragent": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "agence-gaya/traefik-plugin-cloudflare": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "agilezebra/jwt-middleware": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "agravelot/traefik-image-optimization": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "ajinkyak423/uiddemo": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "akierat/stickyheader": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "akotlyar/plugin-request-x-url": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "albttx/traefik-plugin-sec-hasura": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "albttx/traefik-plugin-x402": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "aldy505/traefik-plugin-abuseipdb": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "aldy505/traefik-plugin-cdn": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "aldy505/traefik-plugin-geoip": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "alekitto/traefik-aws-lambda-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "alessandrolomanto/grpc-blocker": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "alessandrolomanto/plugin-simplecache": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "alex-dbs/gtfo": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "alex-held/traefik-plugin-rerouter": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "alexandrebouthinon/traefik-kuzzle-auth": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "alexandreh2ag/traefik-ipfilter-basicauth": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "alexandrovas/traefik-plugin-torblock": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "alexkachalkov/requestpolicy": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "amj1985/traefik-unleash-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "ananace/traefik-fix-rgw": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "ananace/traefik-opencloud-redirect": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "andrewkroh/google-oidc-auth-middleware": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "andrewkroh/http-authz-policy-middleware": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "antoniomacri/traefik-method-whitelist": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "apkatsikas/traefik-plugin-mtls-pem-header": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "apwe/headerproxy": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "aquarat/traefik-trusted-client-ip": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "arabybot/traefik-webhook-verify": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "arabyhost/traefik-wordpress-guard": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "argyle-engineering/headerhasher": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "argyle-engineering/traefik-ratelimiter-middleware": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "arwoosa/header2post": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "arwoosa/turnstile": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "ascpikmin/keepcookie": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "aseara/jc2h": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "astappiev/traefik-umami-feeder": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "atidev/traefikretryplugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "augusto-sb/traefik-plugin-keycloak-oauth2-introspection": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "aveq-research/requestfilter": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "axiaoxin/traefikplugindemo": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "axyi/traefik-query-append-url": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "barmaths/w3c-tracecontext-creator": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "bay1ts/SiriusGeo": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "bcambl/keycloakopenid": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "bchangiphc/normalizepath": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "behnambm/gors": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "benoitg31/traefik-forced-body-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "bindresearch/traefik-tailscale-local-auth": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "bitrvmpd/traefik-plugin-rewrite-headers": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "bitzlato/traefik-telegram-ratelimiter": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "blesswinsamuel/traefik-request-headers-middleware": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "blndfsk/celguard": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "blndfsk/plugin-wasm-rust-demo": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "bluecatengineering/traefik-aws-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "blueshift-labs/traefik-block-regex-urls": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "bonovoxly/extractcookieregex": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "bonsai-oss/custom-source-header": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "bravepickle/traefik-change-response": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "brunog-costa/clamurai": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "buecherregale/traefik-role-guard": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "bukukasio/super-rate": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "c456-com/traefik-dynamic-files-api": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "carnage-sh/sessionmapper": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "carrion256/header-to-queryparameter": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "caverar/traefik-mini-firewall": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "cdwiegand/standard-security-headers-plugin": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "cdwiegand/traefik-add-trace-id-header-2": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "chahn/subfilter": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "chaitin/traefik-safeline": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "charanpreetp/fail2ban": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "che-incubator/header-rewrite-traefik-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "checkin247/traefik-wasm-query-param-check": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "chendo/traefik-guard": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "chendo/traefik-request-shaper": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "chunzhennn/traefik-edgeone-ip": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "ciaranj/cacheify": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "cilasbeltrame/lowestlatencyendpoint": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "cillian82/token": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "cin-titus/traefik-gh-oidc": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "clambin/traefik-throttler": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "clementfavre/traefik-path-cache-control": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "clowzed/dynamic-headers": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "clugg/traefik-enforce-header-case-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "cnmaple/yzjapidecryption": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "colearendt/traefik-plugin-auth-delay": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "colearendt/traefik-plugin-template-headers": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "conekta/header-based-proxy": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "cookielab/traefik-middleware-request-logger": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "craigbrogle/traefik-s3-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "crazy-goat/go-mesi": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "crazygolem/traefik-subsonic-basicauth": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "credibil-grid/pluginauth": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "csobrinho/traefik-plugin-s3-auth": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "cvhero/traefik-plugin-geoip": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "cyb3rko/traefik-blackhole": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "cyso/traefik-requestid": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "danbiagini/traefik-cloud-saver": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "danielbjornadal/traefik-cloudflare-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "danielbjornadal/traefik-response-transform-plugin": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "danielfree19/proxydock-traefik-fleet": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "daniels0056/traefik-simpleredirect": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "dararish/captcha-protect": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "dariopb/traefikServiceFabricPlugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "dariusandz/header-transmute": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "darkweak/go-esi": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "darkweak/souin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "dashdevs/traefik-geoblock": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "dashpool/dashmiddleware": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "davewhit3/traefik-cf-device-detector": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "david-garcia-garcia/crowdsec-bouncer-traefik-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "david-garcia-garcia/traefik-geoblock": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "david-garcia-garcia/traefik-modsecurity": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "david-garcia-garcia/traefik-realip": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "david831927/smart-ip-allowlist": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "daxroc/traefik-jwt-org-redirect": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "dcasia/plugin-cond-redirect": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "dclairac/traefik-plugin-headers": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "deanosaurx/traefik-plugin-tenant-token-rewrite": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "decodeex/traefik_middleware": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "deniskhas/traefik-mtls-client-cert-check-plugin": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "devantage/traefik-anythingllm-keycloak-sso": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "devantage/traefik-anythingllm-oidc-sso": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "developmentaid-org/denyip": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "dgzlopes/traefik-datadog-event": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "dgzlopes/traefik-fault-injection": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "dillu9878/traefik-oidc-secure": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "dimorder/dimdanredirect": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "dirtycajunrice/subfilter": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "discoverygarden/traefik-ultimate-bad-bot-blocker": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "dkhalife/traefik-country-block": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "dkijkuit/azurejwttokenvalidation": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "dkijkuit/checkheadersplugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "docloulou/traefik-umami-feeder-custom": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "domainesia/traefik-plugin-reformatheader": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "dominion-solutions/traefik-filter-on-field": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "dr4hcu5-jan/traefik-jwt-replacer": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "dragosnutu/traefik-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "dsb-labs/traefik-plugin-takt": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "dumbFeng/pluginDemo": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "durvesh-palkar/traefik-epoch-header": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "dzungmmp/host-header-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "e-flux-platform/full-url-rewrite-traefik-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "e-flux-platform/traefik-enforce-header-case-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "edelbluth/tm_http_redirect": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "edelbluth/tm_no_ai_bots": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "edgeflare/traefikopa": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "eleaven/traedis": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "elee1766/traefik-gubernator-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "emigrating/TraefikRealIPs": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "esenac/traefik-custom-router": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "eskan/cln-iap": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "eskeno/coraza-waf-custom": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "esnunes/redirecterrors": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "eterline/geo-filt": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "evolves-fr/traefik-plugin-redirect": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "faasss/traefik-quote-follow-up": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "famedly/traefik-certauthz": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "fdufault/mapheaders": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "feedzai/traefikRequestTimestamps": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "fermyon/request-id-traefik-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "fernando-soluti/traefik-trace": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "filipmiik/traefik-standard-proxy-headers": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "firecrawl/traefik-api-key-auth": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "flectolab/flecto-traefik-middleware": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "flexys/traefik-modsecurity": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "fma965/cloudflarewarp": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "fopina/traefik-commonname-validator-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "forasoft/traefik-user-queue": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "forgemeshlabs/pay-per-crawl-go": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "fosrl/badger": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "frankforpresident/traefik-plugin-validate-headers": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "freedomsarge/cloudflarewarp": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "ftrihard/service": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "fundarealestate/traefik-secret-request-header-middleware": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "fusionmedialimited/retryif": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "fzoli/traefiklogger": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "gabay/conditionalforwardauth": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "gabay/logger": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "gabay/maxmind-geoblock": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "gabay/responder": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "gaborini/traefik-header-rename-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "galaxias/traefik-vault-auth": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "garfik/traefik-hawkeye": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "gast-traefik/traefik-tracking-cookie": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "gautampawnesh/keycloakopenid": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "gdarmont/traefik-cloudflare-access-plugin": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "georg-jung/github-webhook-middleware": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "germangorodnev/multi-jwt-validation-middleware": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "gfreezy/plugin-simpleforcecache": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "gfx-labs/plugin-traefik-headers-extra": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "ghnexpress/traefik-cache": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "ghnexpress/traefik-compress": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "ghnexpress/traefik-ratelimit": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "giacomoferretti/add-missing-headers": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "gigapipehq/traefik-auth0-middleware": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "gister9000/Traefik-abUser-Agent": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "gitarns/traefik-modsec-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "gitmotion/fosrl-badger": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "glefer/sensitive-files-blocker": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "gmarsay/traefik-plugin-basic-auth-decoder": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "golem1987/jwt": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "golubev-ml/white-elephant": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "gordonlukch/Keycloak-Introspect": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "gouglhupf/abuseipdb-bouncer-traefik-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "grudge007/geoip": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "grudge007/traefik-geoip2": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "guarandoo/scanblock": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "h3xsh/traefik-middleware": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "haakco/traefik-plugin-block-multipart": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "hajimAIM/badger": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "helpshift/timestamp-injector": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "hemilabs/traefik-jsonrpc-filter": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "hhe-novara/traefik-aws-sigv4-plugin": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "hhftechnology/bandwidthlimiter": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "hhftechnology/ipwhitelistshaper": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "hhftechnology/mtlswhitelist": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "hhftechnology/statiq": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "hhftechnology/tailscale-access": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "hhftechnology/traefik-queue-manager": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "hiasr/forwardmiddleware": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "hiasr/jwtfieldsheader": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "highpingblorg/traefik-plugin-header-echo": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "holysoles/bot-wrangler-traefik-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "hongbo-miao/traefik-plugin-disable-graphql-introspection": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "honghainguyen777/traefik-modsecurity-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "hukumonline-com/traefik-modifier-plugin": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "hukumonline-com/traefik-quota-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "hwmland/dbgdump": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "hwmland/traefik-testplugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "iYUYUE/traefik-forwarded-real-ip": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "iamolegga/plugin-simplecache": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "icanbwell/cie.traefik-header-whitelist-plugin": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "icanbwell/icanbanwell": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "ifgiovanni/traefik-plugin-maintenance": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "igoooor/conteo-traefik-cache": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "ijo42/corsmiddleware": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "iloahz/traefik-plugin-manual-access-control": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "im-kulikov/traefik-provider": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "imKota/traefik-maintenance-warden": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "imiljkovic/aggregation-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "imiljkovic/echo-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "imswel/secure-crl-checker": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "inalbilal/traefik-cookie-auth": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "indivisible/redirecterrors": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "init-object/redirect-ipv6": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "innolabsdev/traefik-payload-router": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "inphinitation/static-response-plugin": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "insoftcz/traefik-plugin-http-to-nats": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "intaacopilot/denyip": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "intaacopilot/hellotest": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "intaacopilot/hellotest2": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "intaacopilot/ip-blocker": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "intaacopilot/traefik-plugin-blockip": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "internetdata/traefik-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "inventi/traefik-header-transmute": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "invit/traefik-cloudfront": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "iobear/queryparameter-to-bearer": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "ion-toolbox/traefik-jwt-eddsa": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "ipscanner/ipscanner-traefik": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "irotem/jwt-rewrite": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "isotes/traefik-outgoing-oauth2-cc": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "j0sh3rs/bollard": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "jacekstarondiscovery/traefik-redirector": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "jackhillman/pluginesi": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "jake-bcn/ecom365-maintenance": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "jake-bcn/test-traefik-go-log": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "jake-bcn/testtraefikgolog": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "jamesmcroft/traefik-plugin-return-response": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "jamesmcroft/traefik-plugin-rewrite-response-headers": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "jannschu/maintenance-response": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "jaybubs/headerdump": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "jc-lab/suritap-traefik": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "jcchavezs/coraza-http-wasm-traefik": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "jceb/traefik-cluster-ratelimit": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "jclab-oss/openappsec-traefik-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "jdel/staticresponse": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "jeessy2/traefik-ip2region": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "jeppestaerk/traefik-xff-to-xrealip": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "jeroentrappers/traefik-plugin-request-id": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "jerrywoo96/AddForwardedHeader": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "jerrywoo96/AddMissingHeaders": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "jetersen/traefik-cloudfront-xforwarded": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "jiangwennn/traefik-plugin-ip2location-redirect": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "jmcarbo/keycloakopenid": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "joaquinbejar/traefik-sorrypage": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "joegarb/traefik-throttle": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "joinrepublic/traefik-csp-middleware": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "jonasehrlich/traefik-plugin-gh-repo-authz": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "jonathaanhs/traefik-forward-auth-body": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "jorged104/openidauthrol": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "joy2fun/traefik-plugin-log-request": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "jptosso/coraza-traefik": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "jpxd/torblock": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "jramsgz/traefik-real-ip": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "juitde/traefik-plugin-fail2ban": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "juliens/demo-plugin-unsafe": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "juliens/plugin-markdown-demo": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "juliens/plugin-yaegi-v2-demo": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "juliens/traefik-plugin-rust-demo": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "k8stooling/traefik-lowercase-response-headers": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "kadoshita/traefik-plugin-filter-json-body": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "kahf-infra/traefikPluginPathHeader": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "kaitencloud/traefik-svix-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "kallisti5/threatdb": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "killer-djon/traefik-correlation": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "killer-djon/traefik-http2amqp": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "kingjan1999/traefik-plugin-custom-mtls": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "kingjan1999/traefik-plugin-exception-authbasic": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "kingjan1999/traefik-plugin-query-modification": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "kkawkk/traefik-geoblock-localdb": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "knocknoc-io/traefik-plugin-knocknoc": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "knownasred/traefik-subdomain-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "kodeart/traefik-plugin-setheaderfrom": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "korteke/traefik-waiting-room": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "kotalco/crossover-activity": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "kotalco/crossover-blacklist": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "kotalco/crossover-cache": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "kotalco/crossover-limiter": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "kotalco/crossover-managed": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "krokodaws/traefik-hidden-auth": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "krystal/traefik-plugin-cloudflare-origin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "ksmarty/traefik-authentik-forward-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "ksmarty/traefik-autostart": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "kucjac/traefik-block-ua": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "kucjac/traefik-plugin-geoblock": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "kumina/headers-by-request": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "kumina/traefik-routing-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "kvncrw/denyip": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "kvncrw/uiddemo": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "kyaxcorp/traefikdisolver": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "kzmake/traefik-plugin-forward-request": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "l0p7/requestrewriter": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "l4rm4nd/traefik-warp": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "lagerstrom235/route-user-agent": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "lakshanwd/traefikrequestlogger": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "larsgoeseije/traefik-tls-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "lazzio/cleanclientip": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "leardev/traefik-geoblock-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "leesalminen/kratos-session-extend": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "legege/jwt-validation-middleware": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "leonjza/trauth": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "libis/traefik-plugin-change-query-key": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "libops/captcha-protect": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "lifter-ai/auth-token-exchange-plugin": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "lion7/traefik-jwt-headers-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "livekit/traefik-readiness-plugin": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "lixianliang/traefik-plugin-return-response": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "lleadbet/traefik-plugin-cache-by-route": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "loch-sh/traefik-queue": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "longbridge/traefik-session-max-age": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "lootwich/checkheader": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "louiscavalcante/easy-traefik-rate-limit-jwt": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "lsz66/traefik-cas-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "lucho00cuba/headers-enricher": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "luizfonseca/traefik-github-oauth-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "lukas-r/traefik-subdomain-path-rewrite-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "lukaszraczylo/traefik-llmgateway": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "lukaszraczylo/traefik-x402": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "lukaszraczylo/traefikoidc": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "luthfikw/traefik-real-ip-go": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "m-riedel/traefik-plugin-redirect-on-status": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "m3scluster/traefik-mesos-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "m4rc3l-h3/headermodifications": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "madebymode/traefik-modsecurity-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "maiaaraujo5/traefik-jwt-claims": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "marcelfzr/traefik-xff-fix": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "marcportabellaclotet-mt/traefik-blocker-plugin": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "markkimsal/traefik-modsecurity-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "markuspi/traefik-cone": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "mattn/traefik-watermark-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "maximiliankraft/TraefikLevenshteinRouter": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "maxlerebourg/crowdsec-bouncer-traefik-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "mayankkumar2/traefik-plugin-securum-exire": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "mdklapwijk/traefik-plugin-request-id": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "mdouchement/geoblock": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "meddvedev/traefik_geoip": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "melchor629/traefik-error-page": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "meniam/traefik-request-id": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "michibiki-io/TraefikCookiePathReplacement": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "michibiki-io/traefik-plugin-rewritebody": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "milosdjurdjevic/traefik-deep-linking-middleware": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "mkopnsrc/traefik-plugin-useragent-policy": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "mmpx12/traefik-secpath": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "mmvanheusden/traefik-plugin-security-txt": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "modell-aachen/traefik-add-trace-id-hexed": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "moduit-engineering/cfgeoblock": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "modulairy/traefik-http-cache": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "mohamadrezamomeni/mamad": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "mohamadrezamomeni/migmig": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "mohamed-abdelrhman/traefikloggerbridge": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "momayyez/authztraefikgateway": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "momayyez/traefikauthz": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "monlor/traefik-ip-auth-gateway": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "moonlight8978/traefik-cloudflare-geoblock": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "moonlightwatch/MethodBlock": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "moonlightwatch/ReturnClientIP": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "moonlightwatch/referer": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "moskurotta/body-size-limit": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "motoki317/traefik-headers-wasm": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "motoki317/traefik-rewritebody-wasm": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "moya-app/tracking-cookie": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "mrambossek/traefik-extraheaders": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "mrccnt/ip2locationgeoblock": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "mrdrelar/traefik-plugin-rewriteheader": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "mridang/traefik-superheader": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "msgbyte/traefik-tianji-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "mubashiroliyantakath/toi": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "muench-dev/query-to-header": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "muhgumus/traefik-token-middleware": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "music-tribe/azadjwtvalidation": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "mynicolas/traefik-plugin-freedom": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "n2jsoft-public-org/traefik-maintenance-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "nasim-samimi/adm": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "navacloud/traefik-correlation-id-plugin": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "ndelta0/interactionverifier": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "negasus/traefik-plugin-bridge": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "negasus/traefik-plugin-ip2location": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "neggles/middleflare": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "nenchi/traefik-killswitch": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "nermolaev/traefik-request-id-short": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "nese/forwardcookie": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "neuraflow-github/my-traefik-jwt-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "neuraflow-github/my-traefik-staticresponse-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "new-story/traefik-x-original-uri-header": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "nhomchatgpt/headerblock": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "nilskohrs/environmentheader": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "nilskohrs/headerblock": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "nilskohrs/pathauth": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "nilskohrs/regex2redirect": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "nilskohrs/reproxied": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "nilskohrs/stripcookie": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "nkcx/traefik-cloudflare-client-ip": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "noaHson86/signature-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "noahnut/replacePathRegex": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "nodecode-ai/traefik-plugin-nodecode": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "nscuro/traefik-plugin-geoblock": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "nullxjx/StickyHeader": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "nullxjx/header2cookie": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "nurhusni/denyuseragent": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "nzin/traefik-cluster-ratelimit": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "odit-services/traefik-oidc-relying-party": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "olemathias/traefik-real-ip46": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "omar-shrbajy-arive/headerauthentication": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "opaas-cloud/traefik-plugin-project-cookie": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "opaas-cloud/traefik-plugin-proxy-cookie": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "openware/barongz": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "orangeboyChen/traefikoidc": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "orykami/traefik-request-id": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "othmane222/umami-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "packruler/rewrite-body": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "packruler/traefik-themepark": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "paladium/traefikkeycloak": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "pamdigitek-doomo/traefik-jwt": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "patrickmedina/traefik-jwt-header-to-query": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "patrickmedina/traefik-plugin-jwt-header-to-query": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "paul-vautier/enieca": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "pavankumar0143/traefik-lambdaauthorizer": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "pavankumar0143/traefik-lambdarequesttransformer": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "pavankumar0143/traefik-lambdaresponsetransformer": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "pci-tamper-protect/traefik-cloudrun-provider": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "pdazcom/botdetector": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "phinnerhq/traefik-cloudflare-ip": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "phoen-ix/scanguard": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "pierre-verhaeghe/traefik-replace-response-code": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "pipe01/plugin-requestid": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "pnxs/traefik-plugin-mtls-header": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "poloyacero/headauth": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "port-labs/traefik-jwt-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "portbrella/traefik_whitelist": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "portofrotterdam/environmentheader": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "portofrotterdam/environmentpathappender": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "portofrotterdam/headerblock": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "portofrotterdam/pathauth": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "portofrotterdam/regex2redirect": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "portofrotterdam/reproxied": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "portofrotterdam/stripcookie": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "portswigger-cloud/cloudfrontgate": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "portswigger-cloud/requestsenderplugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "prodanlabs/ipblacklist": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "project-echo/traefik-ocsp": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "przemek-carma/w3c-traceparent-generator": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "psumaps/icalmiddleware": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "pvalletbo/traefik-blocklist": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "pvalletbo/traefik-forwarded-real-ip": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "pvliesdonk/mtlsforward": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "pyksid/cloudflarewarp": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "pyrho/badgerheaders": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "quortex-oss/traefik-responsebodyrewrite": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "quortex-oss/traefik-responseheadersfilter": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "qwercik/traefik-original-uri": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "qxsugar/request-dispatch": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "qxsugar/request-marker": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "qxsugar/traefik-jwt-parser": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "r3nic1e/traefik-plugin-add-response-header": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "rafal-slowik/traceparent-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "rcy1122/forward-https": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "recognyze-ai/traefik-bot-wall": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "renanqts/xdpfail2ban": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "retrokiller543/dynamic-backend": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "retrokiller543/traefik-dynamic-backend-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "rhabichl/applicationgatewaywhitelist": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "rinokadijk/traefik-openai-header": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "rjop-hccgt/traefik-forward-slash-redirector": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "rjop-hccgt/traefikpluginhcindex": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "ro0p/traefik-blockpath": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "ro0p/traefik-bulk-redirects": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "robinbetts/replacePathWithHostRegex": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "rocdove/replacepathfromurlregex": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "romracer/traefik-get-real-ip": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "routewarden/traefik-warden": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "rozgonik/traefik-ekuauthz": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "ruckus-dj/ldapAuth": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "russ-p/traefik-plugin-static-sites": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "rv0lt/cookiesmanager": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "s00rk/firebase-verify-token": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "sablierapp/sablier-traefik-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "sadaghiani/traefik-auth-middleware": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "safing/plausiblefeeder": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "safing/scanblock": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "safing/tlsauth": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "sagarrakshe/b64-header-parser": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "saltyorg/cloudflarewarp": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "saman-jafari/correlation-id-traefik": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "samerbahri98/sigv4middleware": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "samphonic/traefik-mtlstoheaders-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "sanderPostma/traefik-validate-jwt": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "sasd13/traefik-keycloak-authorizer": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "sasd13/traefik-proxy-forward": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "sasd13/traefik-proxy-header": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "savyjs/traefik-telegram-initdata-introspector": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "schackoa/replacepathfromurlregex": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "scndr/traefik-security-gate": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "scorpion1201/traefik-geoip2": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "scrazy77/customerrorsrewrite": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "scrazy77/dragonfly2imgproxy": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "scrazy77/plugin-simplecache-nocache": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "scrazy77/traefik-client-ip-header": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "securbase/traefik-securbase-access-plugin": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "set-de/jwt-middleware": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "setcy/redirect2https": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "sevensolutions/traefik-oidc-auth": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "shantanugadgil/traefik-block-regex-urls": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "shenyisyn/tkresponse": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "sherbibv/traefik-ddns-allowlist": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "signalsciences/sigsci-traefik-plugin": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "simonalong/traefik-plugin-prometheus": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "ski-company/traefik-xrealip-fixer": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "skynet2/traefik-fallback-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "slimani-dev/dynamichost": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "smerschjohann/mtlswhitelist": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "sminnee/bantasy": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "smiso/traefik-geoblock-mmdb": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "snapt/traefik-nova-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "softwaremastermind/defaultcspheader": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "solution-libre/traefik-plugin-robots-txt": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "sopov/traefikgeoip2": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "sorasful/traefik-jwt-optional-api-validator": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "sp-jcberleur/xrequesttrace": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "sproutmaster/TraefikIPRules": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "sstoner/cloudflaregate": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "stabelo/traefik-tracking-cookie": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "stanislavtrubachev/flex-basic-auth-traefik": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "steemax/ratelimit": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "steveiliop56/tinyrobotsblock": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "strigo/traefik-auth-middleware": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "subotaii/traefik-plugin-addprefix-from-host": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "super-saga/go-traefik-keycloak-exchange": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "supergoudvis116/regex-redirect-joule": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "suteqa/plugin_record": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "sw360cab/cncftaeplugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "swarnimarun/response-timing": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "swtch-energy/traefik-enforce-header-case-plugin": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "sysguards/cloudflarewarp": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "sysradium/traefik-request-signature-verifier": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "taskmedia/ddns-allowlist": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "tdilber/anouncy-traefik-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "team-carepay/traefik-opa-plugin": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "telecomnancy-net/strip-cookies": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "thassoaraujo/pismoauth": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "the-ccsn/traefik-plugin-rewritebody": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "theoguidoux/cookiesmanager": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "thiagotognoli/traefikgeoip": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "thubolt/geoblock": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "tikoci/traefik-wasm-grain": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "tilak999/cf-cache-buster": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "tkreiner/traefik-regex-block": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "tmpim/tmpauth-traefik": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "tnt-sbab/jwt-verifier": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "tnt-sbab/token-translator": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "toanz/jwt-token": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "toanz/traefik-plugin-add-response-header": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "togettoyou/traefik-timer-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "tomMoulard/fail2ban": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "tomMoulard/htransformation": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "tomMoulard/traefik-plugin-shellexec": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "tomMoulard/traefik-plugin-waeb": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "tonyfud/traefikjwttoken": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "topicusonderwijs/htransformation": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "tpaulus/jwt-middleware": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "traefik-contrib/noop": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "traefik-free/seo": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "traefik-plugins/traefik-jwt-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "traefik-plugins/traefikgeoip2": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "traefik-plugins/traefikuseragent": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "traefik/plugin-blockpath": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "traefik/plugin-log4shell": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "traefik/plugin-rewritebody": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "traefik/plugin-simplecache": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "traefik/plugindemo": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "traefik/plugindemowasm": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "traefik/plugindemowasm-http-call": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "traefik/pluginproviderdemo": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "trinnylondon/lowercase": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "trinnylondon/traefik-add-trace-id": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "trois-six/plugin-httplog": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "trois-six/plugin-securelink": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "trolleksii/traefik-plugin-mutate-headers": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "trondhindenes/traefikreplay": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "ttgml/traefik-http-knock": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "ttys3/traefik-plugin-denyip": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "tuxgal/traefik_inline_response": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "unbasical/traefik-json-body2header": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "unsoon/traefik-open-policy-agent": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "unsoon/traefik-require-auth-headers": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "usalko/swagger-ring": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "usegiam/giam-traefik-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "v-electrolux/extractcookie": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "v-electrolux/http2grpc": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "v-electrolux/tlsclientcertforward": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "valebedeva/convertheader": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "valksor/traefik-conditional-headers": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "vandman/pareflux-traefik-gate": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "vaspapadopoulos/traefik-cookie-handler-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "vercel-labs/traefik-oidc-auth-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "vidiemme/accesscontrol-ip-or-header": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "vidosits/header-pattern-proxy": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "vikewoods/traefik-plugin-state-geo": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "vincentinttsh/cloudflareip": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "vincentinttsh/rewriteheaders": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "virtualzone/rewriteheaders": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "visualies/traefik-smart-origin-guard": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "vitaly-erofeev/avanpost_jwt_modification": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "vnghia/traefik-plugin-rewrite-cookie-path": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "vslinko/secret-auth": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "vtacquet/redbase-plugin": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "wartydany/traefik-cn-authz": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "wbpaygate/traefik-headers": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "wbpaygate/traefik-ratelimit": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "wdonne/traefikoidc": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "willsu88/traefik-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "wiltonsr/ldapAuth": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "wlun001/i18n-rewrite": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "worldline-go/traefik-plugin-hello": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "wyh0626/traefik-x402": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "wzator/headerblock": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "x-ream/traefik-plugin-jwt-antpath": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "x0f5c3/casaos_traefik_plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "x0f5c3/traefik-cert-storage-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "xabinapal/traefik-authentik-forward-plugin": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "xabinapal/traefik-customizable-auth-forward-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "xanderthormiller-star/traefik-oubliette-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "xbingW/traefik-safeline": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "xethlyx/traefik-real-ip": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "xezpeleta/traefik-cas-auth": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "xzzpig/traefik-oidc-wasm": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "yasuoiwakura/traefik-middleware-that-time-i-was-reborn-as-a-hashed-apikey": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "yawkat/simple-traefik-oidc": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "yeicor/traefikgothauth": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "yeldiRium/traefik-plugin-blockuseragent": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "ygormartins/traefik-aws-sigv4-middleware-v1": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "yoeluk/aws-sink": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "yousef-shamshoum/my-auth-plugin": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "ysturasp/traefik-plugin-cache": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "ytyuanxi/userinfo": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "yurasavin/traefiktimestampheader": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "zackzackzackzack/traefik_datadog_tracing": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "zatlantic/traefik-plugin-basicauth-user": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "zecm-via/crowdsec-bouncer-traefik-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "zeeemughal/traefik-openwaf": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "zekihan/traefik-mtls-authz": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "zekihan/traefik-rate-limit": {
+  "status": "archived",
+  "since": "2026-12-23"
+ },
+ "zekihan/traefik-real-ip": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "zerodawncode/traefik-static-response": {
+  "status": "slow",
+  "since": "2026-12-23"
+ },
+ "zerodawncode/traefik-xff-refiner": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "zeug-it/traefik-gelf-middleware": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "zhaohongyang0701/add-trace-response-header": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "zhaohongyang0701/scanblock": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "zhaohongyang0701/trace": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ },
+ "zorgzerg/traefik-s3-proxy-plugin": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
+ "ztelliot/traefik-echoserver": {
+  "status": "abandoned",
+  "since": "2026-12-23"
+ },
+ "zyeming/rejectcontries": {
+  "status": "dormant",
+  "since": "2026-12-23"
+ }
+}
