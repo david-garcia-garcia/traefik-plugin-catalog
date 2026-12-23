@@ -3095,6 +3095,10 @@
   "status": "abandoned",
   "since": "2026-12-23"
  },
+ "sablierapp/sablier": {
+  "status": "active",
+  "since": "2026-12-23"
+ },
  "sablierapp/sablier-traefik-plugin": {
   "status": "active",
   "since": "2026-12-23"
