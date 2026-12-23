@@ -89,7 +89,7 @@ const FIELDS = `
   }
   openIssues: issues(states: OPEN) { totalCount }
   openPulls: pullRequests(states: OPEN) { totalCount }
-  issues(first: 20, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { state ${THREAD} } }
+  issues(first: 20, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { ${THREAD} } }
   pullRequests(first: 20, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { mergedAt ${THREAD} } }`;
 
 const thread = (t) => ({
@@ -128,11 +128,9 @@ export function normalize(r) {
     openIssues: r.openIssues.totalCount,
     openPulls: r.openPulls.totalCount,
     threads: [...r.issues.nodes, ...r.pullRequests.nodes]
-      // traefiker's import errors have their own flag; they are not users asking for help.
+      // traefiker is the official catalog's bot: its import errors are not users asking for help.
       .filter((t) => !DEPENDABOT.test(t.author?.login ?? '') && t.author?.login !== 'traefiker')
       .map(thread),
-    // traefiker opens an issue when the official catalog fails to load a plugin.
-    catalogError: r.issues.nodes.some((i) => i.state === 'OPEN' && i.author?.login === 'traefiker'),
   };
 }
 

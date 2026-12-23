@@ -3,7 +3,6 @@ const STATUSES = ['active', 'slow', 'dormant', 'abandoned', 'archived'];
 const FLAGS = {
   'ignores-issues': 'most outside issues go unanswered',
   'no-release': 'no version tag',
-  'catalog-error': 'open import error from the official catalog',
   'popular-but-stale': 'popular but unmaintained',
 };
 let status = '';
@@ -131,6 +130,8 @@ const buttons = STATUSES.map((s) => {
 $('bar').append(...segments);
 $('statuses').append(...buttons);
 
+const UNMAINTAINED = ['abandoned', 'archived'];
+
 function render(plugins) {
   const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
   const matching = plugins.filter((p) => {
@@ -146,8 +147,12 @@ function render(plugins) {
     buttons[i].setAttribute('aria-pressed', String(status === s));
     buttons[i].firstChild.textContent = counts[i];
   });
-  const shown = matching.filter((p) => !status || p.status === status).sort(SORTS[$('sort').value]);
-  $('count').textContent = `${shown.length} of ${plugins.length} plugins`;
+  // Choosing a status shows it even if it is hidden by default.
+  const visible = matching.filter((p) => (status ? p.status === status
+    : $('abandoned').checked || !UNMAINTAINED.includes(p.status)));
+  const hidden = status ? 0 : matching.length - visible.length;
+  const shown = visible.sort(SORTS[$('sort').value]);
+  $('count').textContent = `${shown.length} plugin${shown.length === 1 ? '' : 's'}${hidden ? `, plus ${hidden} abandoned or archived not shown` : ''}`;
   $('list').replaceChildren(...shown.map(row));
 }
 

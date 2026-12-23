@@ -10,7 +10,7 @@ const ago = (days) => new Date(NOW - days * 864e5).toISOString();
 const at = (...days) => days.map(ago);
 const repo = (extra) => ({
   createdAt: ago(1000), repo: 'a/b', url: 'https://github.com/a/b', stars: 10, archived: false, fork: false,
-  commits: at(10, 40, 70), threads: [], lastRelease: ago(30), catalogError: false,
+  commits: at(10, 40, 70), threads: [], lastRelease: ago(30),
   manifest: 'displayName: B\ntype: middleware\n', ...extra,
 });
 const withIds = (r) => ({ ...r, commits: r.commits.map((date) => ({ oid: `${r.repo}${date}`, date })) });

@@ -13,7 +13,7 @@
 <header>
   <button id="theme" type="button" aria-pressed="false">Dark mode</button>
   <h1>Find Traefik plugins that are <span>still alive</span></h1>
-  <p>Ranked by steady maintenance, answered issues and track record. Stars barely count. <a href="#rating">How the rating works</a></p>
+  <p>Ranked by steady maintenance, answered issues and track record. Stars count for only 10 of 100 points. <a href="#rating">How the rating works</a></p>
 </header>
 <main>
   <div id="bar" aria-hidden="true"></div>
@@ -27,8 +27,10 @@
       <option value="commit">Latest commit</option>
     </select>
     <label><input id="official" type="checkbox"> Official catalog</label>
+    <label><input id="abandoned" type="checkbox"> Show abandoned</label>
   </form>
   <p id="count" role="status">Loading…</p>
+  <p id="meaning"><strong>Abandoned</strong> means no commits on the default branch for more than 2 years, not counting Dependabot. <strong>Archived</strong> means the owner has made the repository read-only on GitHub. Both are hidden unless you ask for them.</p>
   <ol id="list"></ol>
   <noscript>This list needs JavaScript. The raw data is in <a href="catalog.json">catalog.json</a>.</noscript>
 </main>
@@ -44,16 +46,16 @@
       <tr><th scope="row">Answers</th><td class="points" data-weight="responsiveness">20</td><td>Share of the latest issues and pull requests from outsiders that a maintainer answered or merged. Looks at up to 20 of each from the last 2 years, and allows 14 days to reply.</td><td>All answered</td><td>None answered</td></tr>
       <tr><th scope="row">Time maintained</th><td class="points" data-weight="lifetime">10</td><td>From the creation of the repository to its latest commit.</td><td>3 years</td><td>Brand new</td></tr>
       <tr><th scope="row">Own commits</th><td class="points" data-weight="commits">10</td><td>Commits made in this repository. The first ones add more than the later ones.</td><td>About 100</td><td>None</td></tr>
-      <tr><th scope="row">Maintainers</th><td class="points" data-weight="authority">10</td><td>Who writes the code: stars on their other projects (60%), followers (20%) and account age (20%). Covers up to 3 main authors.</td><td>Well established, or a GitHub Star</td><td>New accounts with no other projects</td></tr>
+      <tr><th scope="row">Stars</th><td class="points" data-weight="stars">10</td><td>Stars on GitHub. The first ones add more than the later ones.</td><td>About 1,000</td><td>None</td></tr>
+      <tr><th scope="row">Maintainers</th><td class="points" data-weight="authority">5</td><td>Who writes the code: stars on their other projects (60%), followers (20%) and account age (20%). Covers up to 3 main authors.</td><td>Well established, or a GitHub Star</td><td>New accounts with no other projects</td></tr>
       <tr><th scope="row">Last version</th><td class="points" data-weight="release">5</td><td>Days since the latest version tag, such as v1.2.3.</td><td>Within 6 months</td><td>3 years or more, or no version</td></tr>
-      <tr><th scope="row">Stars</th><td class="points" data-weight="stars">5</td><td>Stars on GitHub. The first ones add more than the later ones.</td><td>About 1,000</td><td>None</td></tr>
     </tbody>
   </table>
   </div>
   <div class="notes">
     <div>
       <h3>Status and limits</h3>
-      <p>Status depends only on the last commit: active up to 6 months, slow up to 1 year, dormant up to 2 years, abandoned after that. Whatever the signals add up to, dormant plugins get at most 50 points, abandoned 20 and archived 5.</p>
+      <p>Status depends only on the last commit: active up to 6 months, slow up to 1 year, dormant up to 2 years, abandoned after that. Repositories their owner has made read-only are archived, whatever their last commit. Abandoned and archived plugins are hidden by default. Whatever the signals add up to, dormant plugins get at most 50 points, abandoned 20 and archived 5.</p>
     </div>
     <div>
       <h3>When there is no data</h3>

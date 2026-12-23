@@ -15,9 +15,9 @@ export const WEIGHTS = {
   responsiveness: 20,
   lifetime: 10,
   commits: 10,
-  authority: 10,
+  authority: 5,
   release: 5,
-  stars: 5,
+  stars: 10,
 };
 
 const MAINTAINER = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
@@ -118,7 +118,6 @@ export function assess(repo, now) {
   const flags = [];
   if (response.total >= 3 && response.ratio < 0.34) flags.push('ignores-issues');
   if (!repo.lastRelease) flags.push('no-release');
-  if (repo.catalogError) flags.push('catalog-error');
   if (repo.stars >= 50 && ['dormant', 'abandoned', 'archived'].includes(status)) {
     flags.push('popular-but-stale');
   }
