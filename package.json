@@ -1,0 +1,10 @@
+{
+  "name": "traefik-plugin-catalog",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node --test"
+  }
+}

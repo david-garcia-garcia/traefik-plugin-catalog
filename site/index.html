@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Traefik plugins ranked by real maintenance, not by stars.">
+<title>Traefik plugins ranked by real maintenance</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script>try { if (localStorage.theme === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
+</head>
+<body>
+<header>
+  <button id="theme" type="button" aria-pressed="false">Dark mode</button>
+  <h1>Find Traefik plugins that are <span>still alive</span></h1>
+  <p>Ranked by recent commits, answered issues and releases. Stars barely count.</p>
+</header>
+<main>
+  <div id="bar" aria-hidden="true"></div>
+  <div id="statuses" role="group" aria-label="Filter by status"></div>
+  <form id="filters">
+    <input id="q" type="search" placeholder="Search plugins" aria-label="Search plugins">
+    <select id="type" aria-label="Type"><option value="">All types</option></select>
+    <select id="sort" aria-label="Sort by">
+      <option value="score">Best maintained</option>
+      <option value="stars">Most stars</option>
+      <option value="commit">Latest commit</option>
+    </select>
+    <label><input id="official" type="checkbox"> Official catalog</label>
+  </form>
+  <p id="count" role="status">Loading…</p>
+  <ol id="list"></ol>
+  <noscript>This list needs JavaScript. The raw data is in <a href="catalog.json">catalog.json</a>.</noscript>
+</main>
+<footer>
+  <h2>How the score works</h2>
+  <div>
+    <p>Out of 100: last commit 40, outside issues and PRs answered by a maintainer 25, months with commits 15, last release 15, stars 5. If nobody has opened an issue recently, that part is left out rather than scored as zero.</p>
+    <p>Status comes from the last commit on the default branch: active up to 6 months, slow up to 1 year, dormant up to 2 years, abandoned after that. Dormant plugins are capped at 50 points, abandoned at 20 and archived at 5.</p>
+    <p>A quiet plugin may simply be finished. The score measures maintenance; it is not a review of security or code quality.</p>
+    <p>Not affiliated with Traefik Labs. <span id="updated"></span> <a href="catalog.json">Raw data</a></p>
+  </div>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
