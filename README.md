@@ -12,6 +12,12 @@ GitHub Actions rebuilds it daily and publishes it to GitHub Pages. No server, no
 4. `src/build.mjs` writes `dist/` (the site and `catalog.json`) and `data/status.json`, which
    records when each plugin changed status.
 
+Copies pushed as new repositories are not marked as forks, but they keep the original commit ids.
+A commit found in several plugins counts only for the oldest repository, and commits dated more than
+30 days before the repository was created do not count, in case the original is not listed.
+
+Maintainers' standing is published only as part of the plugin score, never per person.
+
 `pushed_at` is deliberately unused: a push to any branch updates it, even in repositories whose
 default branch has not changed in years. Only commits on the default branch count.
 Dependabot commits and pull requests are ignored; other automation counts like any other activity.

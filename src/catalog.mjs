@@ -1,4 +1,4 @@
-import { assess } from './score.mjs';
+import { assess, authority, maintainers } from './score.mjs';
 
 /** Reads the few top-level scalars we need; .traefik.yml never requires a full YAML parser here. */
 export function parseManifest(text) {
@@ -37,16 +37,46 @@ export function pulse(commits, now) {
   return months;
 }
 
-export function buildCatalog(repos, { official = new Set(), previous = {}, now }) {
+/**
+ * Copies pushed as a new repository are not marked as forks on GitHub, but they keep the
+ * original commit ids. A commit found in several repositories belongs to the oldest one.
+ * The original may not be listed here, so commits from well before the repository existed do
+ * not count either. If nothing else is left, the latest one stays to date the last activity.
+ */
+export function attributeCommits(repos) {
+  const owner = new Map();
+  for (const r of repos.toSorted((a, b) => a.createdAt.localeCompare(b.createdAt))) {
+    for (const c of r.commits) if (!owner.has(c.oid)) owner.set(c.oid, r.repo);
+  }
+  return new Map(repos.map((r) => {
+    const unique = r.commits.filter((c) => owner.get(c.oid) === r.repo);
+    const start = Date.parse(r.createdAt) - 30 * 864e5;
+    const sinceCreation = unique.filter((c) => Date.parse(c.date) >= start);
+    const own = sinceCreation.length ? sinceCreation : unique.slice(0, 1);
+    const sources = Object.entries(Object.groupBy(
+      r.commits.filter((c) => owner.get(c.oid) !== r.repo), (c) => owner.get(c.oid),
+    )).sort(([, a], [, b]) => b.length - a.length);
+    const copied = r.commits.length - unique.length;
+    return [r.repo, { own, basedOn: copied > unique.length ? sources[0][0] : null }];
+  }));
+}
+
+export function buildCatalog(repos, { official = new Map(), users = new Map(), previous = {}, now }) {
   const today = new Date(now).toISOString().slice(0, 10);
   const plugins = [];
   const seen = new Set();
+  const commits = attributeCommits([...new Map(repos.map((r) => [r.repo, r])).values()]);
   for (const r of repos) {
-    if (seen.has(r.repo) || r.fork || !r.manifest) continue;
-    const manifest = parseManifest(r.manifest);
-    if (!manifest.displayName || !manifest.type) continue;
+    if (seen.has(r.repo) || r.fork) continue;
+    // Some official plugins keep the manifest in a subfolder: use what the catalog says.
+    const listed = official.get(r.repo.toLowerCase());
+    const manifest = r.manifest ? parseManifest(r.manifest) : listed;
+    if (!manifest?.displayName || !manifest.type) continue;
     seen.add(r.repo);
-    const result = assess(r, now);
+    const { own, basedOn } = commits.get(r.repo);
+    const dates = own.map((c) => c.date);
+    const standing = authority(maintainers(own), users, r.repo, now);
+    const result = assess({ ...r, commits: dates, authority: standing }, now);
     const before = previous[r.repo];
     plugins.push({
       repo: r.repo,
@@ -56,7 +86,8 @@ export function buildCatalog(repos, { official = new Set(), previous = {}, now }
       type: manifest.type.toLowerCase(),
       wasm: manifest.runtime === 'wasm',
       summary: manifest.summary ?? r.description ?? '',
-      official: official.has(r.repo.toLowerCase()),
+      official: Boolean(listed),
+      basedOn,
       stars: r.stars,
       license: r.license,
       version: r.version,
@@ -65,7 +96,7 @@ export function buildCatalog(repos, { official = new Set(), previous = {}, now }
       openPulls: r.openPulls,
       ...result,
       statusSince: before?.status === result.status ? before.since : today,
-      pulse: pulse(r.commits, now),
+      pulse: pulse(dates, now),
     });
   }
   plugins.sort((a, b) => b.score - a.score || b.stars - a.stars || a.repo.localeCompare(b.repo));

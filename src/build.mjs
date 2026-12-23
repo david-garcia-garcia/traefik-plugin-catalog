@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { createClient, discover, fetchRepos } from './github.mjs';
-import { buildCatalog } from './catalog.mjs';
+import { createClient, discover, fetchRepos, fetchUsers } from './github.mjs';
+import { attributeCommits, buildCatalog } from './catalog.mjs';
+import { maintainers } from './score.mjs';
 
 const root = new URL('../', import.meta.url);
 const STATUS = new URL('data/status.json', root);
@@ -12,9 +13,10 @@ async function officialRepos() {
     const res = await fetch(OFFICIAL, { signal: AbortSignal.timeout(60_000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return (await res.json())
-      .map((p) => p.name)
-      .filter((name) => /^github\.com\/[\w.-]+\/[\w.-]+/.test(name))
-      .map((name) => name.split('/').slice(1, 3).join('/'));
+      .filter((p) => /^github\.com\/[\w.-]+\/[\w.-]+/.test(p.name))
+      .map(({ name, displayName, type, summary }) => ({
+        repo: name.split('/').slice(1, 3).join('/'), displayName, type, summary,
+      }));
   } catch (error) {
     console.warn(`::warning::Official catalog unavailable: ${error.message}`);
     return [];
@@ -31,12 +33,19 @@ const now = Date.now();
 const graphql = createClient({ token });
 const previous = JSON.parse(await readFile(STATUS, 'utf8').catch(() => '{}'));
 const [found, official] = await Promise.all([discover(graphql, now), officialRepos()]);
-const names = [...new Map([...found, ...official].map((n) => [n.toLowerCase(), n])).values()];
+const listed = new Map(official.map((p) => [p.repo.toLowerCase(), p]));
+const names = [...new Map([...found, ...official.map((p) => p.repo)].map((n) => [n.toLowerCase(), n])).values()];
 console.log(`${found.length} repositories by topic, ${official.length} in the official catalog`);
 
-const repos = await fetchRepos(graphql, names, now);
+const isPlugin = (r) => Boolean(r.manifest) || listed.has(r.repo.toLowerCase());
+const repos = await fetchRepos(graphql, names, { isPlugin });
+const logins = new Set([...attributeCommits(repos.filter(isPlugin)).values()]
+  .flatMap(({ own }) => maintainers(own).map((m) => m.login)));
+const users = await fetchUsers(graphql, [...logins]);
+console.log(`${users.size} of ${logins.size} maintainer accounts read`);
 const catalog = buildCatalog(repos, {
-  official: new Set(official.map((n) => n.toLowerCase())),
+  official: listed,
+  users,
   previous,
   now,
 });

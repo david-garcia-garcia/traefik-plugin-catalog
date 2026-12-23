@@ -2,7 +2,10 @@ const MAINTAINER = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
 // Routine dependency bumps say nothing about whether anyone maintains the plugin.
 const DEPENDABOT = /^dependabot(-preview)?(\[bot\])?$/i;
 const byDependabot = (c) => DEPENDABOT.test(c.author?.name ?? '') || DEPENDABOT.test(c.author?.user?.login ?? '');
-const commitDates = (nodes) => nodes.filter((c) => !byDependabot(c)).map((c) => c.committedDate);
+const relevantCommits = (nodes) =>
+  nodes.filter((c) => !byDependabot(c)).map((c) => ({
+    oid: c.oid, date: c.committedDate, author: c.author?.user?.login ?? null,
+  }));
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export function createClient({ token, fetchImpl = fetch, retryMs = 5000 }) {
@@ -78,7 +81,7 @@ const FIELDS = `
   licenseInfo { spdxId }
   manifest: object(expression: "HEAD:.traefik.yml") { ... on Blob { text } }
   defaultBranchRef { target { ... on Commit { history(first: 100) {
-    pageInfo { hasNextPage endCursor } nodes { committedDate author { name user { login } } }
+    pageInfo { hasNextPage endCursor } nodes { oid committedDate author { name user { login } } }
   } } } }
   releases(first: 20, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { tagName publishedAt createdAt } }
   refs(refPrefix: "refs/tags/", first: 100, orderBy: { field: TAG_COMMIT_DATE, direction: DESC }) {
@@ -116,8 +119,7 @@ export function normalize(r) {
     createdAt: r.createdAt,
     license: r.licenseInfo?.spdxId ?? null,
     manifest: r.manifest?.text ?? null,
-    commits: commitDates(r.defaultBranchRef?.target?.history?.nodes ?? []),
-    historyStart: r.defaultBranchRef?.target?.history?.nodes.at(-1)?.committedDate ?? null,
+    commits: relevantCommits(r.defaultBranchRef?.target?.history?.nodes ?? []),
     historyCursor: r.defaultBranchRef?.target?.history?.pageInfo.hasNextPage
       ? r.defaultBranchRef.target.history.pageInfo.endCursor
       : null,
@@ -126,32 +128,31 @@ export function normalize(r) {
     openIssues: r.openIssues.totalCount,
     openPulls: r.openPulls.totalCount,
     threads: [...r.issues.nodes, ...r.pullRequests.nodes]
-      .filter((t) => !DEPENDABOT.test(t.author?.login ?? ''))
+      // traefiker's import errors have their own flag; they are not users asking for help.
+      .filter((t) => !DEPENDABOT.test(t.author?.login ?? '') && t.author?.login !== 'traefiker')
       .map(thread),
     // traefiker opens an issue when the official catalog fails to load a plugin.
     catalogError: r.issues.nodes.some((i) => i.state === 'OPEN' && i.author?.login === 'traefiker'),
   };
 }
 
-/** Keep paging until the last year is covered and at least one relevant commit is found. */
-export async function completeHistory(graphql, repo, now, maxPages = 10) {
+/** Reads the rest of the history (up to 1100 commits), needed to tell own commits from copied ones. */
+export async function completeHistory(graphql, repo, maxPages = 10) {
   const [owner, name] = repo.repo.split('/');
   for (let page = 0; repo.historyCursor && page < maxPages; page++) {
-    if (repo.commits.length && now - Date.parse(repo.historyStart) > 366 * 864e5) break;
     const data = await graphql(
       `query($owner: String!, $name: String!, $after: String) {
         repository(owner: $owner, name: $name) { defaultBranchRef { target { ... on Commit {
           history(first: 100, after: $after) {
             pageInfo { hasNextPage endCursor }
-            nodes { committedDate author { name user { login } } }
+            nodes { oid committedDate author { name user { login } } }
           }
         } } } }
       }`,
       { owner, name, after: repo.historyCursor },
     );
     const history = data.repository.defaultBranchRef.target.history;
-    repo.commits.push(...commitDates(history.nodes));
-    repo.historyStart = history.nodes.at(-1)?.committedDate ?? repo.historyStart;
+    repo.commits.push(...relevantCommits(history.nodes));
     repo.historyCursor = history.pageInfo.hasNextPage ? history.pageInfo.endCursor : null;
   }
   return repo;
@@ -181,7 +182,7 @@ async function fetchBatch(graphql, names) {
   }
 }
 
-export async function fetchRepos(graphql, names, now, { batchSize = 10, concurrency = 4 } = {}) {
+export async function fetchRepos(graphql, names, { isPlugin = (r) => Boolean(r.manifest), batchSize = 10, concurrency = 4 } = {}) {
   const batches = [];
   for (let i = 0; i < names.length; i += batchSize) batches.push(names.slice(i, i + batchSize));
   const out = [];
@@ -189,11 +190,43 @@ export async function fetchRepos(graphql, names, now, { batchSize = 10, concurre
     Array.from({ length: concurrency }, async () => {
       while (batches.length) {
         for (const repo of await fetchBatch(graphql, batches.shift())) {
-          // Without a manifest it is not a plugin: no point in reading its whole history.
-          out.push(repo.manifest ? await completeHistory(graphql, repo, now) : repo);
+          out.push(isPlugin(repo) ? await completeHistory(graphql, repo) : repo);
         }
       }
     }),
   );
   return out;
+}
+
+/** Public standing of the maintainers. Accounts that fail to load are simply left unknown. */
+export async function fetchUsers(graphql, logins, { batchSize = 20, concurrency = 4 } = {}) {
+  const users = new Map();
+  const batches = [];
+  for (let i = 0; i < logins.length; i += batchSize) batches.push(logins.slice(i, i + batchSize));
+  const load = async (batch) => {
+    const query = `{ ${batch.map((login, i) => `u${i}: user(login: ${JSON.stringify(login)}) {
+      login createdAt isGitHubStar followers { totalCount }
+      repositories(first: 20, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC,
+        orderBy: { field: STARGAZERS, direction: DESC }) { nodes { nameWithOwner stargazerCount } }
+    }`).join('\n')} }`;
+    try {
+      for (const u of Object.values(await graphql(query)).filter(Boolean)) {
+        users.set(u.login, {
+          createdAt: u.createdAt,
+          githubStar: u.isGitHubStar,
+          followers: u.followers.totalCount,
+          repos: u.repositories.nodes.map((r) => ({ name: r.nameWithOwner, stars: r.stargazerCount })),
+        });
+      }
+    } catch (error) {
+      if (error.fatal) throw error;
+      if (batch.length === 1) return console.warn(`Skipping user: ${error.message}`);
+      await load(batch.slice(0, batch.length >> 1));
+      await load(batch.slice(batch.length >> 1));
+    }
+  };
+  await Promise.all(Array.from({ length: concurrency }, async () => {
+    while (batches.length) await load(batches.shift());
+  }));
+  return users;
 }

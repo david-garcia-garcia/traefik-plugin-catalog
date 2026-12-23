@@ -70,24 +70,45 @@ function icon(p) {
   return box;
 }
 
+// The table in the page is the only place where the site states the weights.
+const SIGNALS = [...document.querySelectorAll('[data-weight]')].map((cell) => ({
+  key: cell.dataset.weight, max: Number(cell.textContent), label: cell.previousElementSibling.textContent,
+}));
+
+function breakdown(p) {
+  const points = SIGNALS.map(({ key, max }) => (p.parts[key] / 100) * max);
+  const sum = Math.round(points.reduce((a, b) => a + b, 0));
+  const list = el('dl', '', ...SIGNALS.map(({ label, max }, i) => {
+    const meter = el('i');
+    meter.style.setProperty('--part', points[i] / max);
+    return el('div', '', el('dt', '', label), meter, el('dd', '', `${Number(points[i].toFixed(1))} / ${max}`));
+  }));
+  const node = el('details', 'why', el('summary', '', 'Why this score'), list);
+  if (sum > p.score + 1) node.append(el('p', '', `Adds up to ${sum}, limited to ${p.score} because it is ${p.status}.`));
+  return node;
+}
+
 function row(p) {
   const link = el('a', '', p.name);
   link.href = p.url;
   const { answered, total } = p.response;
   const score = el('div', 'score', String(p.score));
-  score.title = `Maintenance score: ${p.score} of 100`;
+  score.title = `${p.score} of 100 points`;
   const vitals = el('dl', 'vitals', ...[
     ['Last commit', ago(p.lastCommit)],
+    ['Active quarters', `${p.activeQuarters} of 8`],
     ['Release', ago(p.lastRelease)],
     ['Answered', total ? `${answered} of ${total}` : 'no issues'],
   ].map(([k, v]) => el('div', '', el('dt', '', k), el('dd', '', v))));
-  const facts = [p.status, `★ ${p.stars.toLocaleString('en')}`, p.version, p.wasm && 'wasm', p.type === 'provider' && 'provider',
+  const facts = [p.status, `★ ${p.stars.toLocaleString('en')}`, `${p.ownCommits} own commits`, p.version, p.wasm && 'wasm', p.type === 'provider' && 'provider',
     p.license !== 'NOASSERTION' && p.license, p.official && 'official catalog'].filter(Boolean).join(' · ');
   const item = el('li', 'plugin',
     el('div', 'top', icon(p), el('div', 'title', el('h2', '', link), el('div', 'repo', p.repo)), score),
     el('p', 'summary', p.summary));
-  if (p.flags.length) item.append(el('div', 'flags', ...p.flags.map((f) => el('span', '', FLAGS[f] ?? f))));
-  item.append(pulse(p.pulse), vitals, el('div', 'facts', facts));
+  const flags = p.flags.map((f) => FLAGS[f] ?? f);
+  if (p.basedOn) flags.unshift(`based on ${p.basedOn}`);
+  if (flags.length) item.append(el('div', 'flags', ...flags.map((f) => el('span', '', f))));
+  item.append(pulse(p.pulse), vitals, el('div', 'facts', facts), breakdown(p));
   item.style.setProperty('--c', `var(--${p.status})`);
   item.style.setProperty('--score', p.score);
   return item;

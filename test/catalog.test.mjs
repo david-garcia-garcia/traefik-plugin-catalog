@@ -1,17 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { assess, responsiveness } from '../src/score.mjs';
-import { buildCatalog, iconUrl, parseManifest, pulse } from '../src/catalog.mjs';
-import { completeHistory, createClient, fetchRepos, normalize } from '../src/github.mjs';
+import { readFile } from 'node:fs/promises';
+import { activeQuarters, assess, authority, maintainers, responsiveness, WEIGHTS } from '../src/score.mjs';
+import { attributeCommits, buildCatalog, iconUrl, parseManifest, pulse } from '../src/catalog.mjs';
+import { completeHistory, createClient, fetchRepos, fetchUsers, normalize } from '../src/github.mjs';
 
 const NOW = Date.parse('2026-12-23T00:00:00Z');
 const ago = (days) => new Date(NOW - days * 864e5).toISOString();
 const at = (...days) => days.map(ago);
 const repo = (extra) => ({
-  repo: 'a/b', url: 'https://github.com/a/b', stars: 10, archived: false, fork: false,
+  createdAt: ago(1000), repo: 'a/b', url: 'https://github.com/a/b', stars: 10, archived: false, fork: false,
   commits: at(10, 40, 70), threads: [], lastRelease: ago(30), catalogError: false,
   manifest: 'displayName: B\ntype: middleware\n', ...extra,
 });
+const withIds = (r) => ({ ...r, commits: r.commits.map((date) => ({ oid: `${r.repo}${date}`, date })) });
 const issue = (days, extra) => ({
   association: 'NONE', createdAt: ago(days), merged: false, maintainerReplied: false, ...extra,
 });
@@ -70,27 +72,55 @@ test('pulse counts commits per month', () => {
 
 test('catalog drops forks and non-plugins and keeps the status date', () => {
   const c = buildCatalog(
-    [repo(), repo(), repo({ repo: 'a/fork', fork: true }), repo({ repo: 'a/none', manifest: null })],
-    { now: NOW, official: new Set(['a/b']), previous: { 'a/b': { status: 'active', since: '2026-01-01' } } },
+    [repo(), repo(), repo({ repo: 'a/fork', fork: true }), repo({ repo: 'a/none', manifest: null })].map(withIds),
+    { now: NOW, official: new Map([['a/b', { displayName: 'B', type: 'middleware' }]]), previous: { 'a/b': { status: 'active', since: '2026-01-01' } } },
   );
   assert.equal(c.plugins.length, 1);
   assert.equal(c.plugins[0].official, true);
   assert.equal(c.plugins[0].statusSince, '2026-01-01');
 });
 
-test('history is paged past Dependabot until the last year is covered', async () => {
-  const page = (days, name) => ({ repository: { defaultBranchRef: { target: { history: {
-    pageInfo: { hasNextPage: true, endCursor: 'y' }, nodes: [{ committedDate: ago(days), author: { name } }],
+test('the whole history is read, without Dependabot', async () => {
+  const page = (days, name, more) => ({ repository: { defaultBranchRef: { target: { history: {
+    pageInfo: { hasNextPage: more, endCursor: 'y' }, nodes: [{ oid: `${days}`, committedDate: ago(days), author: { name } }],
   } } } } });
-  const pages = [page(200, 'Ana'), page(400, 'dependabot[bot]'), page(900, 'Ana')];
-  const busy = repo({ commits: at(1), historyStart: ago(1), historyCursor: 'x' });
-  await completeHistory(async () => pages[busy.commits.length > 1 ? 1 : 0], busy, NOW);
-  assert.deepEqual(busy.commits, at(1, 200));
-  // Only Dependabot in the last year: keep looking for the last real commit.
-  const quiet = repo({ commits: [], historyStart: ago(1), historyCursor: 'x' });
-  const rest = pages.slice(1);
-  await completeHistory(async () => rest.shift(), quiet, NOW);
-  assert.deepEqual(quiet.commits, at(900));
+  const pages = [page(200, 'Ana', true), page(400, 'dependabot[bot]', true), page(900, 'Ana', false)];
+  const r = repo({ commits: [], historyCursor: 'x' });
+  await completeHistory(async () => pages.shift(), r);
+  assert.deepEqual(r.commits.map((c) => c.date), at(200, 900));
+});
+
+test('an undeclared copy gets no credit for the original history', () => {
+  const history = Array.from({ length: 80 }, (_, i) => ({ oid: `o${i}`, date: ago(20 + i * 8) }));
+  const original = repo({ repo: 'a/original', stars: 60, commits: history });
+  const copy = repo({ repo: 'z/copy', stars: 0, createdAt: ago(2), commits: [{ oid: 'new', date: ago(1) }, ...history] });
+  const { plugins } = buildCatalog([copy, original], { now: NOW });
+  assert.deepEqual(plugins.map((p) => p.repo), ['a/original', 'z/copy']);
+  assert.equal(plugins[1].basedOn, 'a/original');
+  assert.equal(plugins[1].ownCommits, 1);
+  assert.equal(plugins[0].basedOn, null);
+  assert.ok(plugins[0].score - plugins[1].score > 25);
+});
+
+test('a copy that is developed further keeps its own commits', () => {
+  const shared = [{ oid: 's', date: ago(800) }];
+  const own = [1, 2, 3].map((n) => ({ oid: `n${n}`, date: ago(n) }));
+  const result = attributeCommits([
+    repo({ repo: 'a/old', commits: shared }), repo({ repo: 'b/new', createdAt: ago(700), commits: [...own, ...shared] }),
+  ]);
+  assert.deepEqual(result.get('b/new'), { own, basedOn: null });
+});
+
+test('a long track record beats a brand new repository', () => {
+  const veteran = assess(repo({ commits: Array.from({ length: 90 }, (_, i) => ago(5 + i * 10)) }), NOW);
+  const newcomer = assess(repo({ createdAt: ago(20), commits: at(1, 5, 10) }), NOW);
+  assert.ok(veteran.score - newcomer.score >= 20);
+});
+
+test('official plugins with the manifest in a subfolder are kept', () => {
+  const official = new Map([['a/b', { displayName: 'Sub', type: 'middleware', summary: 'x' }]]);
+  const { plugins } = buildCatalog([withIds(repo({ manifest: null }))], { now: NOW, official });
+  assert.equal(plugins[0].name, 'Sub');
 });
 
 test('Dependabot commits and pull requests are ignored', () => {
@@ -98,13 +128,13 @@ test('Dependabot commits and pull requests are ignored', () => {
   const r = normalize({
     nameWithOwner: 'a/b', releases: { nodes: [] }, refs: { nodes: [] },
     openIssues: { totalCount: 0 }, openPulls: { totalCount: 2 }, issues: { nodes: [] },
-    pullRequests: { nodes: [pr('dependabot'), pr('ana')] },
+    pullRequests: { nodes: [pr('dependabot'), pr('traefiker'), pr('ana')] },
     defaultBranchRef: { target: { history: { pageInfo: { hasNextPage: false }, nodes: [
       { committedDate: ago(1), author: { name: 'dependabot[bot]', user: null } },
       { committedDate: ago(500), author: { name: 'Ana', user: { login: 'ana' } } },
     ] } } },
   });
-  assert.deepEqual(r.commits, at(500));
+  assert.deepEqual(r.commits.map((c) => c.date), at(500));
   assert.equal(r.threads.length, 1);
 });
 
@@ -112,10 +142,10 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), { status
 
 test('client keeps going when a repository was deleted, and stops on bad credentials', async () => {
   const gone = createClient({ token: 't', fetchImpl: async () => json({ data: { r0: null }, errors: [{ type: 'NOT_FOUND' }] }) });
-  assert.deepEqual(await fetchRepos(gone, ['a/b'], NOW), []);
+  assert.deepEqual(await fetchRepos(gone, ['a/b']), []);
   let calls = 0;
   const denied = createClient({ token: 't', fetchImpl: async () => (calls++, json({}, 401)) });
-  await assert.rejects(fetchRepos(denied, ['a/b', 'c/d'], NOW, { concurrency: 1 }), /token/);
+  await assert.rejects(fetchRepos(denied, ['a/b', 'c/d'], { concurrency: 1 }), /token/);
   assert.equal(calls, 1);
 });
 
@@ -135,4 +165,53 @@ test('only root version tags count as releases', () => {
   assert.equal(r.version, 'v1.7.8');
   assert.equal(r.lastRelease, ago(90));
   assert.equal(normalize(raw([tag('latest', 1)])).lastRelease, null);
+});
+
+test('steady maintenance beats a burst of the same size', () => {
+  const steady = Array.from({ length: 40 }, (_, i) => ago(5 + i * 18));
+  const burst = Array.from({ length: 40 }, (_, i) => ago(5 + i * 0.5));
+  assert.equal(activeQuarters(steady, NOW), 8);
+  assert.equal(activeQuarters(burst, NOW), 1);
+  assert.ok(assess(repo({ commits: steady }), NOW).score - assess(repo({ commits: burst }), NOW).score >= 15);
+});
+
+test('maintainers are the main authors, not passers-by', () => {
+  const by = (author, n) => Array.from({ length: n }, () => ({ author }));
+  assert.deepEqual(maintainers([...by('ana', 30), ...by('leo', 8), ...by('star', 1), ...by(null, 5)]), [
+    { login: 'ana', count: 30 }, { login: 'leo', count: 8 },
+  ]);
+});
+
+test('authority counts other projects, not the plugin itself', () => {
+  const user = (extra) => ({ createdAt: ago(4000), followers: 10, githubStar: false, repos: [], ...extra });
+  const value = (u) => authority([{ login: 'ana', count: 5 }], new Map([['ana', u]]), 'a/b', NOW);
+  const known = value(user({ repos: [{ name: 'a/other', stars: 900 }] }));
+  const onlyThis = value(user({ repos: [{ name: 'a/b', stars: 900 }] }));
+  assert.ok(known > 0.8 && onlyThis < 0.4);
+  assert.equal(value(user({ githubStar: true })), 1);
+  assert.equal(authority([{ login: 'gone', count: 1 }], new Map(), 'a/b', NOW), null);
+});
+
+test('user accounts are read, and missing ones are left out', async () => {
+  const graphql = async () => ({ u1: null, u0: {
+    login: 'ana', createdAt: ago(10), isGitHubStar: false, followers: { totalCount: 3 },
+    repositories: { nodes: [{ nameWithOwner: 'ana/x', stargazerCount: 7 }] },
+  } });
+  const users = await fetchUsers(graphql, ['ana', 'gone']);
+  assert.deepEqual([...users.keys()], ['ana']);
+  assert.deepEqual(users.get('ana').repos, [{ name: 'ana/x', stars: 7 }]);
+});
+
+test('history from before the repository existed does not count', () => {
+  const at30 = (days) => ({ oid: `x${days}`, date: ago(days) });
+  const own = (commits, created) => attributeCommits([repo({ createdAt: ago(created), commits })]).get('a/b').own.map((c) => c.date);
+  assert.deepEqual(own([at30(5), at30(120), at30(400), at30(900)], 100), at(5, 120));
+  assert.deepEqual(own([at30(400), at30(900)], 100), at(400));
+});
+
+test('the page explains the weights that are really used', async () => {
+  const html = await readFile(new URL('../site/index.html', import.meta.url), 'utf8');
+  const shown = Object.fromEntries([...html.matchAll(/data-weight="(\w+)">(\d+)</g)].map(([, k, v]) => [k, Number(v)]));
+  assert.deepEqual(shown, WEIGHTS);
+  assert.equal(Object.values(WEIGHTS).reduce((a, b) => a + b), 100);
 });

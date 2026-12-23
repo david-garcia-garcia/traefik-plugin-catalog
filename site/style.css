@@ -42,7 +42,7 @@ header p { max-width: 52ch; margin: 24px 0 0; color: var(--soft); font-size: 18p
 #filters [type=checkbox] { width: 17px; height: 17px; accent-color: var(--accent); }
 #count { margin: 20px 4px 12px; color: var(--soft); }
 
-#list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+#list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 16px; align-items: start; margin: 0; padding: 0; list-style: none; }
 .plugin { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); overflow: hidden; content-visibility: auto; contain-intrinsic-size: auto 330px; transition: border-color .2s, transform .2s; }
 .plugin:hover { border-color: var(--c); transform: translateY(-3px); }
 .top { display: flex; gap: 14px; align-items: center; }
@@ -62,21 +62,40 @@ header p { max-width: 52ch; margin: 24px 0 0; color: var(--soft); font-size: 18p
 .flags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 .flags span { padding: 3px 9px; border-radius: 7px; background: color-mix(in oklab, var(--dormant) 15%, transparent); color: var(--dormant); font-size: 12.5px; }
 .pulse { display: block; width: calc(100% + 40px); height: 56px; margin: auto -20px 14px; color: var(--c); }
-.vitals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; }
+.vitals { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0; }
 .vitals dt { color: var(--soft); font-size: 12.5px; }
 .vitals dd { margin: 0; font-weight: 550; }
 .facts { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--soft); font-size: 13px; overflow-wrap: anywhere; }
 
-footer { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; margin-top: 88px; padding: 40px 0 72px; border-top: 1px solid var(--line); color: var(--soft); }
-footer h2 { margin: 0; color: var(--text); font-size: 26px; line-height: 1.2; font-weight: 620; letter-spacing: -.02em; }
-footer p { max-width: 68ch; margin: 0 0 14px; }
+.why { position: relative; z-index: 1; margin-top: 12px; font-size: 13px; }
+.why summary { width: fit-content; color: var(--accent); cursor: pointer; }
+.why dl { margin: 10px 0 0; }
+.why dl div { display: grid; grid-template-columns: 112px 1fr 62px; gap: 10px; align-items: center; padding: 2px 0; }
+.why dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.why i { height: 6px; border-radius: 3px; background: linear-gradient(var(--c) 0 0) 0 / calc(var(--part) * 100%) 100% no-repeat var(--raised); }
+.why p { margin: 8px 0 0; color: var(--soft); }
+
+#rating { margin-top: 88px; padding-top: 40px; border-top: 1px solid var(--line); scroll-margin-top: 0; }
+#rating h2 { margin: 0; font-size: 34px; line-height: 1.15; font-weight: 640; letter-spacing: -.025em; }
+#rating > p { max-width: 68ch; margin: 14px 0 24px; color: var(--soft); font-size: 17px; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+table { width: 100%; min-width: 820px; border-collapse: collapse; }
+th, td { padding: 13px 18px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { border-top: 0; color: var(--soft); font-size: 13px; font-weight: 500; }
+tbody th { white-space: nowrap; font-weight: 600; }
+td { color: var(--soft); }
+td.points { color: var(--active); font-size: 19px; line-height: 1.2; font-weight: 650; }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px 48px; margin-top: 32px; }
+.notes h3 { margin: 0 0 4px; font-size: 16px; }
+.notes p { max-width: 64ch; margin: 0; color: var(--soft); }
+footer { margin-top: 48px; padding: 24px 0 56px; border-top: 1px solid var(--line); color: var(--soft); }
+footer p { max-width: 80ch; margin: 0; }
 @media (max-width: 720px) {
   body { padding: 0 16px; }
   header { padding: 80px 0 32px; }
   #filters { position: static; }
   select { flex: 1 1 40%; min-width: 0; }
   #filters label { flex: 1 1 100%; padding-block: 6px; }
-  footer { grid-template-columns: 1fr; gap: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .plugin:hover { transform: none; } }
 [hidden] { display: none !important; }

@@ -13,7 +13,7 @@
 <header>
   <button id="theme" type="button" aria-pressed="false">Dark mode</button>
   <h1>Find Traefik plugins that are <span>still alive</span></h1>
-  <p>Ranked by recent commits, answered issues and releases. Stars barely count.</p>
+  <p>Ranked by steady maintenance, answered issues and track record. Stars barely count. <a href="#rating">How the rating works</a></p>
 </header>
 <main>
   <div id="bar" aria-hidden="true"></div>
@@ -32,14 +32,45 @@
   <ol id="list"></ol>
   <noscript>This list needs JavaScript. The raw data is in <a href="catalog.json">catalog.json</a>.</noscript>
 </main>
-<footer>
-  <h2>How the score works</h2>
-  <div>
-    <p>Out of 100: last commit 40, outside issues and PRs answered by a maintainer 25, months with commits 15, last release 15, stars 5. If nobody has opened an issue recently, that part is left out rather than scored as zero.</p>
-    <p>Status comes from the last commit on the default branch: active up to 6 months, slow up to 1 year, dormant up to 2 years, abandoned after that. Dormant plugins are capped at 50 points, abandoned at 20 and archived at 5.</p>
-    <p>A quiet plugin may simply be finished. The score measures maintenance; it is not a review of security or code quality.</p>
-    <p>Not affiliated with Traefik Labs. <span id="updated"></span> <a href="catalog.json">Raw data</a></p>
+<section id="rating">
+  <h2>How the rating works</h2>
+  <p>Every plugin gets up to 100 points from eight signals. The question is whether someone is looking after it, not how popular it is. Open “Why this score” on any plugin to see its points.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Rating signals">
+  <table>
+    <thead><tr><th scope="col">Signal</th><th scope="col">Points</th><th scope="col">What it measures</th><th scope="col">Full points</th><th scope="col">No points</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Consistency</th><td class="points" data-weight="consistency">20</td><td>Quarters with at least one commit, out of the last 8. A burst of commits in one week counts as one quarter.</td><td>Commits in all 8 quarters</td><td>No commits in 2 years</td></tr>
+      <tr><th scope="row">Last commit</th><td class="points" data-weight="recency">20</td><td>Days since the latest commit on the default branch.</td><td>Within 90 days</td><td>2 years or more</td></tr>
+      <tr><th scope="row">Answers</th><td class="points" data-weight="responsiveness">20</td><td>Share of the latest issues and pull requests from outsiders that a maintainer answered or merged. Looks at up to 20 of each from the last 2 years, and allows 14 days to reply.</td><td>All answered</td><td>None answered</td></tr>
+      <tr><th scope="row">Time maintained</th><td class="points" data-weight="lifetime">10</td><td>From the creation of the repository to its latest commit.</td><td>3 years</td><td>Brand new</td></tr>
+      <tr><th scope="row">Own commits</th><td class="points" data-weight="commits">10</td><td>Commits made in this repository. The first ones add more than the later ones.</td><td>About 100</td><td>None</td></tr>
+      <tr><th scope="row">Maintainers</th><td class="points" data-weight="authority">10</td><td>Who writes the code: stars on their other projects (60%), followers (20%) and account age (20%). Covers up to 3 main authors.</td><td>Well established, or a GitHub Star</td><td>New accounts with no other projects</td></tr>
+      <tr><th scope="row">Last version</th><td class="points" data-weight="release">5</td><td>Days since the latest version tag, such as v1.2.3.</td><td>Within 6 months</td><td>3 years or more, or no version</td></tr>
+      <tr><th scope="row">Stars</th><td class="points" data-weight="stars">5</td><td>Stars on GitHub. The first ones add more than the later ones.</td><td>About 1,000</td><td>None</td></tr>
+    </tbody>
+  </table>
   </div>
+  <div class="notes">
+    <div>
+      <h3>Status and limits</h3>
+      <p>Status depends only on the last commit: active up to 6 months, slow up to 1 year, dormant up to 2 years, abandoned after that. Whatever the signals add up to, dormant plugins get at most 50 points, abandoned 20 and archived 5.</p>
+    </div>
+    <div>
+      <h3>When there is no data</h3>
+      <p>If nobody has opened an issue or pull request recently, or the maintainers’ accounts are unknown, that signal gives half its points: neither good nor bad.</p>
+    </div>
+    <div>
+      <h3>What is left out</h3>
+      <p>Forks are not listed. A commit found in several plugins counts only for the oldest repository, and commits from more than 30 days before the repository was created do not count. Plugins built mostly on another one say “based on”. Dependabot commits and pull requests are ignored.</p>
+    </div>
+    <div>
+      <h3>What it does not tell you</h3>
+      <p>It is not a review of security or code quality, and a quiet plugin may simply be finished. Everything is calculated automatically from public GitHub data.</p>
+    </div>
+  </div>
+</section>
+<footer>
+  <p>Not affiliated with Traefik Labs. The author of this catalog (david-garcia-garcia) also maintains some of these plugins; they are scored with the same formula. <span id="updated"></span> <a href="catalog.json">Raw data</a> · <a href="https://github.com/david-garcia-garcia/traefik-plugin-catalog">Source code</a></p>
 </footer>
 <script type="module" src="app.js"></script>
 </body>
