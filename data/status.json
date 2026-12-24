@@ -416,8 +416,8 @@
   "since": "2026-12-23"
  },
  "Kichiyaki/traefiktimeout": {
-  "status": "slow",
-  "since": "2026-12-23"
+  "status": "dormant",
+  "since": "2026-12-24"
  },
  "KizzyCode/mtlsrules-traefik-golang": {
   "status": "dormant",
@@ -576,8 +576,8 @@
   "since": "2026-12-23"
  },
  "MrEAlderson/FritzBox-LocalRedirect": {
-  "status": "slow",
-  "since": "2026-12-23"
+  "status": "dormant",
+  "since": "2026-12-24"
  },
  "MrNinso/statusdonrouters": {
   "status": "abandoned",
