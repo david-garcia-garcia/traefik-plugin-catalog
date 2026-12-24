@@ -156,6 +156,20 @@ $('statuses').append(...buttons);
 
 const UNMAINTAINED = ['abandoned', 'archived'];
 
+// Filters work on the whole catalog, but cards are heavy, so only some are drawn at a time.
+const PAGE = 48;
+let shown = [];
+
+function showMore() {
+  const list = $('list');
+  const from = list.children.length;
+  list.append(...shown.slice(from, from + PAGE).map(row));
+  const drawn = list.children.length;
+  $('more').hidden = drawn >= shown.length;
+  $('more').textContent = `Load more (${drawn} of ${shown.length} shown)`;
+  return list.children[from];
+}
+
 function render(plugins) {
   const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
   const matching = plugins.filter((p) => {
@@ -175,9 +189,10 @@ function render(plugins) {
   const visible = matching.filter((p) => (status ? p.status === status
     : $('abandoned').checked || !UNMAINTAINED.includes(p.status)));
   const hidden = status ? 0 : matching.length - visible.length;
-  const shown = visible.sort(SORTS[$('sort').value]);
+  shown = visible.sort(SORTS[$('sort').value]);
   $('count').textContent = `${shown.length} plugin${shown.length === 1 ? '' : 's'}${hidden ? `, plus ${hidden} abandoned or archived not shown` : ''}`;
-  $('list').replaceChildren(...shown.map(row));
+  $('list').replaceChildren();
+  showMore();
 }
 
 try {
@@ -188,6 +203,8 @@ try {
   $('updated').textContent = `Updated ${generatedAt.slice(0, 10)}.`;
   $('filters').addEventListener('input', () => render(plugins));
   $('filters').addEventListener('submit', (e) => e.preventDefault());
+  // Move the focus to the first new card, so keyboard users continue from there.
+  $('more').addEventListener('click', () => showMore()?.querySelector('h2 a').focus({ preventScroll: true }));
   $('statuses').addEventListener('click', (e) => {
     const chosen = e.target.closest('button')?.dataset.status;
     if (!chosen) return;

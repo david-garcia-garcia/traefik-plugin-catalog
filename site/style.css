@@ -48,6 +48,9 @@ header p { max-width: 52ch; margin: 24px 0 0; color: var(--soft); font-size: 18p
 #meaning { max-width: 90ch; margin: 0 4px 16px; color: var(--soft); font-size: 14px; }
 
 #list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 16px; align-items: start; margin: 0; padding: 0; list-style: none; }
+#more { display: block; margin: 28px auto 0; padding: 12px 24px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+#more:hover { border-color: var(--accent); }
+#more[hidden] { display: none; }
 .plugin { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); overflow: hidden; content-visibility: auto; contain-intrinsic-size: auto 330px; transition: border-color .2s, transform .2s; }
 .plugin:hover { border-color: var(--c); transform: translateY(-3px); }
 .top { display: flex; gap: 14px; align-items: center; }
