@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { assess, authority, consistency, maintainers, responsiveness, WEIGHTS } from '../src/score.mjs';
-import { attributeCommits, buildCatalog, iconUrl, parseManifest, pulse } from '../src/catalog.mjs';
+import { attributeCommits, buildCatalog, iconUrl, moduleName, parseManifest, pulse } from '../src/catalog.mjs';
 import { completeHistory, createClient, fetchRepos, fetchUsers, normalize } from '../src/github.mjs';
 
 const NOW = Date.parse('2026-12-23T00:00:00Z');
@@ -14,7 +14,9 @@ const repo = (extra) => ({
   manifest: 'displayName: B\ntype: middleware\n', ...extra,
 });
 const withIds = (r) => ({ ...r, commits: r.commits.map((date) => ({ oid: `${r.repo}${date}`, date })) });
+let person = 0;
 const issue = (days, extra) => ({
+  author: `user${person++}`,
   association: 'NONE', createdAt: ago(days), merged: false, maintainerReplied: false, ...extra,
 });
 
@@ -72,7 +74,7 @@ test('a one-person project without users ranks below an adopted one', () => {
 
 test('manifest parsing', () => {
   assert.deepEqual(parseManifest('displayName: "My: Plugin" # x\r\ntype: middleware # y\nsummary: >-\n  text\n'), {
-    displayName: 'My: Plugin', type: 'middleware', summary: null, runtime: null, iconPath: null,
+    displayName: 'My: Plugin', type: 'middleware', summary: null, runtime: null, iconPath: null, import: null, useUnsafe: false,
   });
   assert.equal(parseManifest('displayName:\ntype: x').displayName, null);
 });
@@ -235,4 +237,43 @@ test('the page explains the weights that are really used', async () => {
   const shown = Object.fromEntries([...html.matchAll(/data-weight="(\w+)">(\d+)</g)].map(([, k, v]) => [k, Number(v)]));
   assert.deepEqual(shown, WEIGHTS);
   assert.equal(Object.values(WEIGHTS).reduce((a, b) => a + b), 100);
+});
+
+test('the module to install belongs to the repository', () => {
+  assert.equal(moduleName('Ana/Plug', 'github.com/ana/plug', 'v1.2.0'), 'github.com/Ana/Plug');
+  assert.equal(moduleName('a/b', 'github.com/a/b/v2/sub', 'v2.1.0'), 'github.com/a/b/v2');
+  assert.equal(moduleName('a/b', 'github.com/a/b/plugins/traefik', 'v1.0.0'), 'github.com/a/b');
+  for (const other of [null, 'github.com/x/b', 'github.com/a/bc']) assert.equal(moduleName('a/b', other, 'v1.0.0'), null);
+  assert.equal(moduleName('a/b', 'github.com/a/b', 'v2.0.0'), null);
+});
+
+test('more people count more, and so do more requests per person', () => {
+  const ratio = (...authors) => responsiveness(authors.map((author) => issue(30, { author, maintainerReplied: true })), NOW).ratio;
+  const many = (n) => Array.from({ length: n }, () => 'ana');
+  assert.ok(ratio('ana', 'leo') > ratio('ana', 'ana'));
+  assert.ok(ratio('ana', 'ana') > ratio('ana'));
+  assert.ok(ratio(...many(50)) > ratio('ana', 'leo'));
+  assert.ok(ratio(...many(14).map((a, i) => a + i)) > ratio(...many(50)));
+});
+
+test('plugins that need useUnsafe are marked', () => {
+  const unsafe = (extra) => buildCatalog([withIds(repo({ manifest: `displayName: B\ntype: middleware\n${extra}` }))], { now: NOW }).plugins[0].unsafe;
+  assert.equal(unsafe('useUnsafe: true\n'), true);
+  assert.equal(unsafe('useUnsafe: false\n'), false);
+  assert.equal(unsafe('testData:\n  useUnsafe: true\n'), false);
+});
+
+test('every page has the same menu and its internal links exist', async () => {
+  const site = new URL('../site/', import.meta.url);
+  const files = await readdir(site);
+  const menus = new Set();
+  for (const file of files.filter((f) => f.endsWith('.html'))) {
+    const html = await readFile(new URL(file, site), 'utf8');
+    menus.add(html.match(/<nav[\s\S]*?<\/nav>/)[0].replace(' aria-current="page"', ''));
+    for (const [, target] of html.matchAll(/(?:href|src)="(?!https?:|data:|#)([^"#]*)[^"]*"/g)) {
+      const name = target === './' ? 'index.html' : target;
+      assert.ok(name === 'catalog.json' || files.includes(name), `${file} links to ${target}`);
+    }
+  }
+  assert.equal(menus.size, 1);
 });

@@ -82,20 +82,24 @@ export function authority(people, users, repo, now) {
 }
 
 /**
- * How well outside users are answered. Recent requests weigh more, and two unanswered ones are
- * assumed, so a plugin nobody asks about gets nothing and a single answer is not full marks.
+ * How well outside users are answered. Requests from different people say more than several from
+ * the same one, so each further request by a person is worth less: 1, 1/2, 1/3... Recent requests
+ * weigh more, and two unanswered ones are assumed: a plugin nobody asks about gets nothing.
  */
 export function responsiveness(threads, now) {
+  const perPerson = new Map();
   let total = 0;
   let answered = 0;
   let weights = 0;
   let sum = 0;
-  for (const t of threads) {
+  for (const t of threads.toSorted((a, b) => b.createdAt.localeCompare(a.createdAt))) {
     const days = daysSince(t.createdAt, now);
     if (MAINTAINER.has(t.association) || days > THRESHOLDS.responseWindowDays) continue;
     const ok = t.merged || t.maintainerReplied;
     if (!ok && days <= THRESHOLDS.graceDays) continue;
-    const weight = fade(days, 365);
+    const nth = (perPerson.get(t.author) ?? 0) + 1;
+    perPerson.set(t.author, nth);
+    const weight = fade(days, 365) / nth;
     total++;
     weights += weight;
     if (ok) {
@@ -103,7 +107,7 @@ export function responsiveness(threads, now) {
       sum += weight;
     }
   }
-  return { total, answered, ratio: sum / (weights + 2) };
+  return { total, answered, people: perPerson.size, ratio: sum / (weights + 2) };
 }
 
 export function assess(repo, now) {
@@ -157,7 +161,7 @@ export function assess(repo, now) {
     lastCommit,
     ownCommits: repo.commits.length,
     activeQuarters: steady.quarters,
-    response: { total: response.total, answered: response.answered },
+    response: { total: response.total, answered: response.answered, people: response.people },
     parts: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, Math.round(v * 100)])),
   };
 }

@@ -1,3 +1,5 @@
+import { copyable } from './common.js';
+
 const $ = (id) => document.getElementById(id);
 const STATUSES = ['active', 'slow', 'dormant', 'abandoned', 'archived'];
 const FLAGS = {
@@ -87,17 +89,39 @@ function breakdown(p) {
   return node;
 }
 
+function unsafeNote() {
+  const link = el('a', '', 'What does this mean?');
+  link.href = 'install.html#unsafe';
+  return el('p', '', 'This plugin needs useUnsafe and Traefik v3.5 or later. ', link);
+}
+
+function install(p) {
+  if (!p.module || !p.version) return '';
+  const alias = p.repo.split('/')[1].toLowerCase().replace(/[^a-z0-9-]/g, '-');
+  const code = `experimental:\n  plugins:\n    ${alias}:\n      moduleName: ${p.module}\n      version: ${p.version}${
+    p.unsafe ? '\n      settings:\n        useUnsafe: true' : ''}`;
+  const guide = el('a', '', 'How to install a plugin');
+  guide.href = 'install.html';
+  const options = el('a', '', 'its README');
+  options.href = `${p.url}#readme`;
+  const node = el('details', 'why', el('summary', '', 'Install'),
+    el('p', '', 'Add this to the static configuration and restart Traefik:'), copyable(el('pre', '', el('code', '', code))),
+    ...(p.unsafe ? [unsafeNote()] : []),
+    el('p', '', 'The options are in ', options, '. ', guide, '.'));
+  return node;
+}
+
 function row(p) {
   const link = el('a', '', p.name);
   link.href = p.url;
-  const { answered, total } = p.response;
+  const { answered, total, people } = p.response;
   const score = el('div', 'score', String(p.score));
   score.title = `${p.score} of 100 points`;
   const vitals = el('dl', 'vitals', ...[
     ['Last commit', ago(p.lastCommit)],
     ['Active quarters', `${p.activeQuarters} of 12`],
     ['Release', ago(p.lastRelease)],
-    ['Answered', total ? `${answered} of ${total}` : 'no requests'],
+    ['Answered', total ? `${answered} of ${total}, ${people} ${people === 1 ? 'person' : 'people'}` : 'no requests'],
   ].map(([k, v]) => el('div', '', el('dt', '', k), el('dd', '', v))));
   const facts = [p.status, `★ ${p.stars.toLocaleString('en')}`, `${p.forks} fork${p.forks === 1 ? '' : 's'}`, `${p.ownCommits} own commits`, p.version, p.wasm && 'wasm', p.type === 'provider' && 'provider',
     p.license !== 'NOASSERTION' && p.license, p.official && 'official catalog'].filter(Boolean).join(' · ');
@@ -107,7 +131,7 @@ function row(p) {
   const flags = p.flags.map((f) => FLAGS[f] ?? f);
   if (p.basedOn) flags.unshift(`based on ${p.basedOn}`);
   if (flags.length) item.append(el('div', 'flags', ...flags.map((f) => el('span', '', f))));
-  item.append(pulse(p.pulse), vitals, el('div', 'facts', facts), breakdown(p));
+  item.append(pulse(p.pulse), vitals, el('div', 'facts', facts), install(p), breakdown(p));
   item.style.setProperty('--c', `var(--${p.status})`);
   item.style.setProperty('--score', p.score);
   return item;
@@ -155,16 +179,6 @@ function render(plugins) {
   $('count').textContent = `${shown.length} plugin${shown.length === 1 ? '' : 's'}${hidden ? `, plus ${hidden} abandoned or archived not shown` : ''}`;
   $('list').replaceChildren(...shown.map(row));
 }
-
-const theme = $('theme');
-const root = document.documentElement;
-const showTheme = () => theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
-theme.addEventListener('click', () => {
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  showTheme();
-  try { localStorage.theme = root.dataset.theme; } catch { /* storage may be blocked */ }
-});
-showTheme();
 
 try {
   const res = await fetch('catalog.json');

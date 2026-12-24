@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How to write, test and publish a Traefik plugin.">
+<title>Create a Traefik plugin</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script>try { if (localStorage.theme === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
+</head>
+<body>
+<nav aria-label="Main">
+  <a href="./">Catalog</a>
+  <a href="install.html">Install a plugin</a>
+  <a href="create.html" aria-current="page">Create a plugin</a>
+  <a href="performance.html">Performance</a>
+  <button id="theme" type="button" aria-pressed="false">Dark mode</button>
+</nav>
+<header>
+  <h1>Create a plugin</h1>
+  <p>A plugin can be a single Go file. Write it, test it locally and publish it with a tag.</p>
+</header>
+<main class="guide">
+<section>
+  <h2>1. Choose how to write it</h2>
+  <ul>
+    <li><strong>Go, interpreted by Traefik (Yaegi).</strong> Nothing to compile, and it works for middlewares and providers. Start here unless you have a reason not to. Demos: <a href="https://github.com/traefik/plugindemo">middleware</a>, <a href="https://github.com/traefik/pluginproviderdemo">provider</a>.</li>
+    <li><strong>WebAssembly.</strong> Any language that compiles to Wasm, for middlewares only. Demo: <a href="https://github.com/traefik/plugindemowasm">Wasm middleware</a>.</li>
+  </ul>
+  <p>The rest of this page follows the Go route.</p>
+</section>
+<section>
+  <h2>2. Write the code</h2>
+  <p>Traefik looks for three things in the package: a <code>Config</code> type, a <code>CreateConfig</code> function with the defaults, and a <code>New</code> function that returns the handler. This complete example adds a response header:</p>
+  <pre><code>// Package addheader is a Traefik plugin that adds a response header.
+package addheader
+
+import (
+	"context"
+	"errors"
+	"net/http"
+)
+
+// Config holds the options that users set in Traefik.
+type Config struct {
+	Name  string `json:"name,omitempty"`
+	Value string `json:"value,omitempty"`
+}
+
+// CreateConfig returns the default options.
+func CreateConfig() *Config {
+	return &amp;Config{Value: "true"}
+}
+
+type addHeader struct {
+	next   http.Handler
+	config *Config
+}
+
+// New checks the options and creates the middleware.
+func New(_ context.Context, next http.Handler, config *Config, _ string) (http.Handler, error) {
+	if config.Name == "" {
+		return nil, errors.New("name is required")
+	}
+	return &amp;addHeader{next: next, config: config}, nil
+}
+
+func (a *addHeader) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
+	rw.Header().Set(a.config.Name, a.config.Value)
+	a.next.ServeHTTP(rw, req)
+}</code></pre>
+  <p>Create the module with <code>go mod init github.com/you/addheader</code>. If you use other packages, run <code>go mod vendor</code> and commit the <code>vendor</code> folder.</p>
+</section>
+<section>
+  <h2>3. Add the manifest</h2>
+  <p>Save this as <code>.traefik.yml</code> in the root of the repository:</p>
+  <pre><code>displayName: Add Header
+type: middleware
+import: github.com/you/addheader
+summary: Adds a header to every response.
+iconPath: .assets/icon.png
+
+testData:
+  name: X-Hello
+  value: world</code></pre>
+  <p>The official catalog runs your plugin with <code>testData</code>, so it must be a configuration that works. <code>iconPath</code> is optional.</p>
+  <p>If your code or its dependencies import <code>unsafe</code> or <code>syscall</code>, add <code>useUnsafe: true</code>. Users will then have to <a href="install.html#unsafe">allow it</a>, so say so in your README, and avoid it if you can.</p>
+</section>
+<section>
+  <h2>4. Test it</h2>
+  <p>Write normal Go tests, then load it in a real Traefik without publishing it. Copy the code to <code>./plugins-local/src/github.com/you/addheader</code> and declare it as a local plugin:</p>
+  <pre><code>experimental:
+  localPlugins:
+    addheader:
+      moduleName: github.com/you/addheader</code></pre>
+  <p>Do not skip this step: the interpreter does not support everything the Go compiler does, so passing tests are not enough. Since Traefik v3.8, <code>runtimeVersion: v2</code> in the manifest selects a newer interpreter that is closer to compiled Go.</p>
+</section>
+<section>
+  <h2>5. Publish it</h2>
+  <ol>
+    <li>Push the code to a public GitHub repository that is <strong>not a fork</strong>.</li>
+    <li>Add the topic <code>traefik-plugin</code> to the repository.</li>
+    <li>Create a version tag and push it:</li>
+  </ol>
+  <pre><code>git tag v0.1.0
+git push origin v0.1.0</code></pre>
+  <p>Stay on <code>v0</code> or <code>v1</code> if you can. From <code>v2</code> on, Go requires the major version in the module name, as in <code>github.com/you/addheader/v2</code>, in both <code>go.mod</code> and the manifest. Without it, Traefik cannot download the plugin.</p>
+  <p>Both the official catalog and this one check GitHub once a day, so there is nothing to submit. If the official catalog cannot import your plugin, it opens an issue in your repository and does not try again until you close it.</p>
+</section>
+<section>
+  <h2>Keep it healthy</h2>
+  <p>Answer issues, tag a version when you fix something, and archive the repository if you stop maintaining it, so that nobody relies on it by mistake. That is also what <a href="./#rating">the rating</a> looks at.</p>
+</section>
+<section>
+  <h2>Official documentation</h2>
+  <p><a href="https://plugins.traefik.io/create">Developing Traefik plugins</a> · <a href="https://github.com/traefik/plugindemo#readme">Plugin demo guide</a></p>
+</section>
+</main>
+<footer>
+  <p>Not affiliated with Traefik Labs. Based on the official documentation for Traefik v3.</p>
+</footer>
+<script type="module" src="common.js"></script>
+</body>
+</html>

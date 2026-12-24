@@ -15,6 +15,8 @@ export function parseManifest(text) {
     summary: read('summary'),
     runtime: read('runtime'),
     iconPath: read('iconPath'),
+    import: read('import'),
+    useUnsafe: read('useUnsafe') === 'true',
   };
 }
 
@@ -24,6 +26,20 @@ export function iconUrl(repo, path) {
   const parts = path.split('/').filter((s) => s && s !== '.');
   if (!parts.length || parts.includes('..')) return null;
   return `https://raw.githubusercontent.com/${repo}/HEAD/${parts.map(encodeURIComponent).join('/')}`;
+}
+
+/**
+ * Go module to declare in Traefik. Null when the manifest names another repository, because
+ * Traefik would then install a different plugin or none at all. Go also requires the major
+ * version in the module path from v2 on: without it the download fails.
+ */
+export function moduleName(repo, importPath, version) {
+  const base = `github.com/${repo}`;
+  const path = importPath?.toLowerCase() ?? '';
+  if (path !== base.toLowerCase() && !path.startsWith(`${base.toLowerCase()}/`)) return null;
+  const suffix = path.slice(base.length).match(/^\/v\d+(?=\/|$)/)?.[0] ?? '';
+  const major = Number(version?.match(/^v(\d+)/)?.[1] ?? 0);
+  return suffix === (major >= 2 ? `/v${major}` : '') ? base + suffix : null;
 }
 
 /** Commits per month for the last 12 months, oldest first. */
@@ -85,6 +101,7 @@ export function buildCatalog(repos, { official = new Map(), users = new Map(), p
       icon: iconUrl(r.repo, manifest.iconPath),
       type: manifest.type.toLowerCase(),
       wasm: manifest.runtime === 'wasm',
+      unsafe: Boolean(manifest.useUnsafe),
       summary: manifest.summary ?? r.description ?? '',
       official: Boolean(listed),
       basedOn,
@@ -92,6 +109,7 @@ export function buildCatalog(repos, { official = new Map(), users = new Map(), p
       forks: r.forks,
       license: r.license,
       version: r.version,
+      module: r.manifest ? moduleName(r.repo, manifest.import, r.version) : `github.com/${r.repo}`,
       lastRelease: r.lastRelease,
       openIssues: r.openIssues,
       openPulls: r.openPulls,

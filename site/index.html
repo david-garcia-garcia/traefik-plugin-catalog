@@ -10,8 +10,14 @@
 <script>try { if (localStorage.theme === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
 </head>
 <body>
-<header>
+<nav aria-label="Main">
+  <a href="./" aria-current="page">Catalog</a>
+  <a href="install.html">Install a plugin</a>
+  <a href="create.html">Create a plugin</a>
+  <a href="performance.html">Performance</a>
   <button id="theme" type="button" aria-pressed="false">Dark mode</button>
+</nav>
+<header>
   <h1>Find Traefik plugins that are <span>still alive</span></h1>
   <p>Ranked by steady maintenance, answered issues and track record. Stars and forks count for 15 of 100 points. <a href="#rating">How the rating works</a></p>
 </header>
@@ -42,7 +48,7 @@
     <thead><tr><th scope="col">Signal</th><th scope="col">Points</th><th scope="col">What it measures</th><th scope="col">Full points</th><th scope="col">No points</th></tr></thead>
     <tbody>
       <tr><th scope="row">Consistency</th><td class="points" data-weight="consistency">20</td><td>Quarters with at least one commit, out of the last 12. Recent quarters weigh more, and a burst of commits in one week counts as one quarter.</td><td>Commits in all 12 quarters</td><td>No commits in 3 years</td></tr>
-      <tr><th scope="row">Answers</th><td class="points" data-weight="responsiveness">20</td><td>Issues and pull requests from outside users that a maintainer answered or merged. Looks at up to 20 of each from the last 2 years, allows 14 days to reply, and gives recent ones more weight. Those opened by apps such as Renovate do not count.</td><td>Many requests, all answered</td><td>Nobody asked, or nobody was answered</td></tr>
+      <tr><th scope="row">Answers</th><td class="points" data-weight="responsiveness">20</td><td>Issues and pull requests from outside users that a maintainer answered or merged. Looks at up to 20 of each from the last 2 years, allows 14 days to reply, and gives recent ones more weight. Several from the same person count, but each one less than the one before. Those opened by apps such as Renovate do not count.</td><td>Many people, all answered</td><td>Nobody asked, or nobody was answered</td></tr>
       <tr><th scope="row">Last commit</th><td class="points" data-weight="recency">15</td><td>Days since the latest commit on the default branch.</td><td>Within 90 days</td><td>2 years or more</td></tr>
       <tr><th scope="row">Time maintained</th><td class="points" data-weight="lifetime">10</td><td>From the creation of the repository to its latest commit.</td><td>3 years</td><td>Brand new</td></tr>
       <tr><th scope="row">Own commits</th><td class="points" data-weight="commits">10</td><td>Commits made in this repository. A commit is worth half after a year, a quarter after two. The first ones add more than the later ones.</td><td>About 100 recent commits</td><td>None</td></tr>

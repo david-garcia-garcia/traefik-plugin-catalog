@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What a Traefik plugin costs when it is interpreted or compiled, with benchmark data.">
+<title>Performance of Traefik plugins</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script>try { if (localStorage.theme === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
+</head>
+<body>
+<nav aria-label="Main">
+  <a href="./">Catalog</a>
+  <a href="install.html">Install a plugin</a>
+  <a href="create.html">Create a plugin</a>
+  <a href="performance.html" aria-current="page">Performance</a>
+  <button id="theme" type="button" aria-pressed="false">Dark mode</button>
+</nav>
+<header>
+  <h1>Performance</h1>
+  <p>The same plugin can use 12 times less CPU when it is compiled into Traefik instead of interpreted.</p>
+</header>
+<main class="guide wide">
+<section>
+  <h2>The short version</h2>
+  <p>Traefik normally runs Go plugins with <a href="https://github.com/traefik/yaegi">Yaegi</a>, an interpreter. A middleware works on every request, so the interpreter does too. The alternative is to build Traefik with the plugin inside, like its own middlewares. This is the same plugin measured in each way, on 2 CPU cores:</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Summary of the benchmark"><table>
+    <thead><tr><th scope="col"></th><th scope="col">Yaegi v1 (default)</th><th scope="col">Yaegi v2 (experimental)</th><th scope="col">Compiled</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Keeps up with</th><td>2,000 requests/s</td><td>6,000 requests/s</td><td>10,000 requests/s or more</td></tr>
+      <tr><th scope="row">CPU the plugin adds at 1,000 requests/s</th><td>0.63 cores</td><td>0.27 cores</td><td>0.05 cores</td></tr>
+      <tr><th scope="row">Response time (p95) at 10,000 requests/s</th><td>288 ms, and 54% fail</td><td>124 ms</td><td>0.8 ms</td></tr>
+      <tr><th scope="row">Highest memory of Traefik</th><td>463 MiB</td><td>421 MiB</td><td>67 MiB</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">“Keeps up” means that at least 95% of the requests are answered and fewer than 1% fail. “p95” is the time within which 95% of the requests are answered.</p>
+</section>
+<section>
+  <h2>What to do</h2>
+  <ul>
+    <li><strong>Trying a plugin, or little traffic:</strong> the default is fine. At 1,000 requests per second, 95% of them took under 6 ms.</li>
+    <li><strong>Sustained traffic, or several plugins on each request:</strong> compile them into Traefik. <a href="https://github.com/david-garcia-garcia/traefik-with-plugins">traefik-with-plugins</a> shows how, and builds an image with a set of plugins. In exchange, you have to rebuild for every Traefik or plugin update.</li>
+    <li><strong>You cannot use your own build:</strong> try Yaegi v2, available since Traefik v3.8, with <code>experimental.defaultRuntimeVersion: v2</code>. It switches all Go plugins at once, and one that it cannot load disables them all, so test it first.</li>
+    <li><strong>In any case,</strong> put the plugin only on the routers that need it, and measure with your own traffic.</li>
+  </ul>
+</section>
+<section>
+  <h2>How it behaves as traffic grows</h2>
+  <p>The closer a line is to “No plugin”, the less the plugin costs. Yaegi v1 uses up both cores at around 4,000 requests per second, and from there responses slow down and fail.</p>
+  <ul class="legend" aria-hidden="true"><li class="v1">Yaegi v1</li><li class="v2">Yaegi v2</li><li class="compiled">Compiled</li><li class="none">No plugin</li></ul>
+  <div class="charts">
+    <figure class="chart" data-max="10000">
+      <figcaption><strong>Requests answered per second</strong> Higher is better.</figcaption>
+      <details><summary>Show the numbers</summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="Requests answered per second"><table>
+        <thead><tr><th scope="col">Requests sent per second</th><th scope="col" data-series="v1">Yaegi v1</th><th scope="col" data-series="v2">Yaegi v2</th><th scope="col" data-series="compiled">Compiled</th><th scope="col" data-series="none">No plugin</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">250</th><td>247</td><td>247</td><td>248</td><td>247</td></tr>
+        <tr><th scope="row">500</th><td>495</td><td>495</td><td>495</td><td>495</td></tr>
+        <tr><th scope="row">1,000</th><td>989</td><td>989</td><td>990</td><td>990</td></tr>
+        <tr><th scope="row">2,000</th><td>1,972</td><td>1,979</td><td>1,980</td><td>1,978</td></tr>
+        <tr><th scope="row">4,000</th><td>3,053</td><td>3,955</td><td>3,957</td><td>3,954</td></tr>
+        <tr><th scope="row">6,000</th><td>3,006</td><td>5,917</td><td>5,936</td><td>5,930</td></tr>
+        <tr><th scope="row">8,000</th><td>2,944</td><td>6,943</td><td>7,919</td><td>7,917</td></tr>
+        <tr><th scope="row">10,000</th><td>1,576</td><td>7,254</td><td>9,898</td><td>9,893</td></tr>
+        </tbody>
+      </table></div></details>
+    </figure>
+    <figure class="chart" data-min="0.1" data-max="1000" data-log>
+      <figcaption><strong>Response time, p95 in ms</strong> Lower is better. Each line up is ten times slower.</figcaption>
+      <details><summary>Show the numbers</summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="Response time, p95 in ms"><table>
+        <thead><tr><th scope="col">Requests sent per second</th><th scope="col" data-series="v1">Yaegi v1</th><th scope="col" data-series="v2">Yaegi v2</th><th scope="col" data-series="compiled">Compiled</th><th scope="col" data-series="none">No plugin</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">250</th><td>1.69</td><td>0.93</td><td>0.64</td><td>0.46</td></tr>
+        <tr><th scope="row">500</th><td>1.65</td><td>0.84</td><td>0.63</td><td>0.42</td></tr>
+        <tr><th scope="row">1,000</th><td>5.55</td><td>0.86</td><td>0.52</td><td>0.39</td></tr>
+        <tr><th scope="row">2,000</th><td>16.74</td><td>1.21</td><td>0.53</td><td>0.38</td></tr>
+        <tr><th scope="row">4,000</th><td>118.2</td><td>8.18</td><td>0.56</td><td>0.4</td></tr>
+        <tr><th scope="row">6,000</th><td>174.71</td><td>54.81</td><td>0.62</td><td>0.49</td></tr>
+        <tr><th scope="row">8,000</th><td>240.02</td><td>105.77</td><td>0.75</td><td>0.58</td></tr>
+        <tr><th scope="row">10,000</th><td>287.9</td><td>123.85</td><td>0.78</td><td>0.66</td></tr>
+        </tbody>
+      </table></div></details>
+    </figure>
+    <figure class="chart" data-max="2" data-limit="2 cores available">
+      <figcaption><strong>CPU cores used by Traefik</strong> Lower is better.</figcaption>
+      <details><summary>Show the numbers</summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="CPU cores used by Traefik"><table>
+        <thead><tr><th scope="col">Requests sent per second</th><th scope="col" data-series="v1">Yaegi v1</th><th scope="col" data-series="v2">Yaegi v2</th><th scope="col" data-series="compiled">Compiled</th><th scope="col" data-series="none">No plugin</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">250</th><td>0.23</td><td>0.13</td><td>0.07</td><td>0.06</td></tr>
+        <tr><th scope="row">500</th><td>0.42</td><td>0.24</td><td>0.13</td><td>0.09</td></tr>
+        <tr><th scope="row">1,000</th><td>0.8</td><td>0.44</td><td>0.22</td><td>0.17</td></tr>
+        <tr><th scope="row">2,000</th><td>1.37</td><td>0.77</td><td>0.36</td><td>0.27</td></tr>
+        <tr><th scope="row">4,000</th><td>1.94</td><td>1.3</td><td>0.61</td><td>0.45</td></tr>
+        <tr><th scope="row">6,000</th><td>1.9</td><td>1.7</td><td>0.83</td><td>0.59</td></tr>
+        <tr><th scope="row">8,000</th><td>1.95</td><td>1.91</td><td>0.99</td><td>0.72</td></tr>
+        <tr><th scope="row">10,000</th><td>1.95</td><td>1.95</td><td>1.15</td><td>0.88</td></tr>
+        </tbody>
+      </table></div></details>
+    </figure>
+    <figure class="chart" data-max="500">
+      <figcaption><strong>Memory used by Traefik, in MiB</strong> Lower is better.</figcaption>
+      <details><summary>Show the numbers</summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="Memory used by Traefik, in MiB"><table>
+        <thead><tr><th scope="col">Requests sent per second</th><th scope="col" data-series="v1">Yaegi v1</th><th scope="col" data-series="v2">Yaegi v2</th><th scope="col" data-series="compiled">Compiled</th><th scope="col" data-series="none">No plugin</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">250</th><td>119</td><td>114</td><td>35</td><td>32</td></tr>
+        <tr><th scope="row">500</th><td>119</td><td>116</td><td>36</td><td>35</td></tr>
+        <tr><th scope="row">1,000</th><td>143</td><td>117</td><td>37</td><td>34</td></tr>
+        <tr><th scope="row">2,000</th><td>176</td><td>120</td><td>37</td><td>35</td></tr>
+        <tr><th scope="row">4,000</th><td>274</td><td>174</td><td>40</td><td>38</td></tr>
+        <tr><th scope="row">6,000</th><td>348</td><td>256</td><td>41</td><td>39</td></tr>
+        <tr><th scope="row">8,000</th><td>408</td><td>360</td><td>67</td><td>107</td></tr>
+        <tr><th scope="row">10,000</th><td>463</td><td>421</td><td>51</td><td>83</td></tr>
+        </tbody>
+      </table></div></details>
+    </figure>
+  </div>
+</section>
+<section>
+  <h2>It depends on the plugin and the load</h2>
+  <p>With light work and one request at a time, the difference is small. A separate benchmark in <a href="https://github.com/david-garcia-garcia/traefik-with-plugins#performance">traefik-with-plugins</a> sent 300 requests in sequence:</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Benchmark with sequential requests"><table>
+    <thead><tr><th scope="col">Plugins</th><th scope="col">Compiled, average</th><th scope="col">Yaegi, average</th><th scope="col">Difference</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Geoblock</th><td>0.69 ms</td><td>0.79 ms</td><td>1.14 times slower</td></tr>
+      <tr><th scope="row">Geoblock and CrowdSec</th><td>0.67 ms</td><td>0.94 ms</td><td>1.40 times slower</td></tr>
+    </tbody>
+  </table></div>
+  <p>Response times hide the cost while there is CPU to spare. It shows up when many requests arrive at once.</p>
+</section>
+<section>
+  <h2>How it was measured</h2>
+  <ul>
+    <li><strong>Plugin:</strong> a <a href="https://github.com/david-garcia-garcia/crowdsec-bouncer-traefik-plugin">CrowdSec bouncer</a> that looks up each IP among 20,000 banned ones in memory, and calls Redis once per request to limit the rate.</li>
+    <li><strong>Setup:</strong> Traefik 3.8.3 with 2 CPU cores, with the clients and the other services on the same machine, on other cores.</li>
+    <li><strong>Load:</strong> from 25 to 1,000 clients, each sending 10 requests per second. The results are the median of three runs.</li>
+  </ul>
+  <p><strong>Read it with care.</strong> It is one plugin on one machine, so your numbers will be different. The author of this catalog wrote the study and maintains both that plugin and traefik-with-plugins. WebAssembly plugins were not measured.</p>
+  <p>The <a href="https://david-garcia-garcia.github.io/crowdsec-bouncer-traefik-plugin/yaegi-vs-compiled/">full study</a> also covers the cost with a web application firewall. The data is <a href="https://github.com/david-garcia-garcia/crowdsec-bouncer-traefik-plugin/blob/master/.assets/charts/yaegi-vs-compiled.json">published as JSON</a>.</p>
+</section>
+<section>
+  <h2>Harder to diagnose, too</h2>
+  <p>In a Go profile, interpreted functions have no name, so you cannot see which plugin is using the CPU or the memory. There is an <a href="https://github.com/traefik/yaegi/pull/1712">open proposal to improve it</a>. Compiled plugins appear by name, like the rest of Traefik. The <a href="https://github.com/traefik/traefik/issues/12213">discussion in the Traefik repository</a> describes a production case.</p>
+</section>
+</main>
+<footer>
+  <p>Not affiliated with Traefik Labs. Benchmark data from the CrowdSec Bouncer Traefik Plugin project.</p>
+</footer>
+<script type="module" src="common.js"></script>
+<script type="module" src="charts.js"></script>
+</body>
+</html>

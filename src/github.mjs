@@ -93,6 +93,7 @@ const FIELDS = `
   pullRequests(first: 20, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { mergedAt ${THREAD} } }`;
 
 const thread = (t) => ({
+  author: t.author?.login ?? null,
   association: t.authorAssociation,
   createdAt: t.createdAt,
   merged: Boolean(t.mergedAt),

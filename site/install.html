@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How to add a plugin to Traefik, step by step.">
+<title>Install a Traefik plugin</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script>try { if (localStorage.theme === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
+</head>
+<body>
+<nav aria-label="Main">
+  <a href="./">Catalog</a>
+  <a href="install.html" aria-current="page">Install a plugin</a>
+  <a href="create.html">Create a plugin</a>
+  <a href="performance.html">Performance</a>
+  <button id="theme" type="button" aria-pressed="false">Dark mode</button>
+</nav>
+<header>
+  <h1>Install a plugin</h1>
+  <p>Declare it, restart Traefik, then use it in a router. Traefik downloads the code by itself.</p>
+</header>
+<main class="guide">
+<section>
+  <h2>1. Declare the plugin</h2>
+  <p>Add it to the <strong>static</strong> configuration. You choose the name (<code>demo</code> here); the module and version come from the plugin. In the catalog, “Install” on each plugin gives you this block ready to copy.</p>
+  <pre><code># traefik.yml
+experimental:
+  plugins:
+    demo:
+      moduleName: github.com/traefik/plugindemo
+      version: v0.2.2</code></pre>
+  <p>The same with command-line arguments, as used in Docker Compose or Helm:</p>
+  <pre><code>--experimental.plugins.demo.modulename=github.com/traefik/plugindemo
+--experimental.plugins.demo.version=v0.2.2</code></pre>
+</section>
+<section id="unsafe">
+  <h2>Plugins that need <code>useUnsafe</code></h2>
+  <p>By default, Traefik does not let Go plugins use the <code>unsafe</code> and <code>syscall</code> packages. Some need them, often because of a library they include: <a href="https://github.com/david-garcia-garcia/traefik-geoblock">traefik-geoblock</a>, for example, needs them to read its IP location database. These plugins say <code>useUnsafe: true</code> in their <code>.traefik.yml</code>, and you have to allow it too:</p>
+  <pre><code>experimental:
+  plugins:
+    geoblock:
+      moduleName: github.com/david-garcia-garcia/traefik-geoblock
+      version: v1.2.2
+      settings:
+        useUnsafe: true</code></pre>
+  <p>Or with command-line arguments, next to the module and the version:</p>
+  <pre><code>--experimental.plugins.geoblock.settings.useunsafe=true</code></pre>
+  <ul>
+    <li><strong>It needs Traefik v3.5 or later.</strong> Earlier versions do not have this option.</li>
+    <li><strong>If you leave it out,</strong> the plugin does not load and the log says “this plugin uses restricted imports”.</li>
+    <li><strong>It is a permission, not a sign that the plugin is dangerous.</strong> But it is a real one: the plugin can reach the memory of the Traefik process and make system calls. Allow it only for plugins you trust, one by one.</li>
+    <li><strong>It does nothing on its own.</strong> Setting it for a plugin that does not ask for it in its manifest has no effect.</li>
+  </ul>
+  <p>In the catalog, “Install” already includes this setting for the plugins that need it.</p>
+</section>
+<section>
+  <h2>2. Restart Traefik</h2>
+  <p>Plugins load only at startup, so adding or updating one always needs a restart. Traefik must be able to reach <code>plugins.traefik.io</code> to download the code.</p>
+</section>
+<section>
+  <h2>3. Create a middleware and use it</h2>
+  <p>This goes in the <strong>dynamic</strong> configuration. The name under <code>plugin</code> must be the one you chose in step 1. The options below it are different for every plugin: look for them in its README.</p>
+  <h3>File</h3>
+  <pre><code>http:
+  middlewares:
+    my-demo:
+      plugin:
+        demo:
+          headers:
+            X-Demo: test
+  routers:
+    my-app:
+      rule: Host(`app.example.com`)
+      service: my-app
+      middlewares:
+        - my-demo</code></pre>
+  <h3>Docker labels</h3>
+  <pre><code>labels:
+  - traefik.http.middlewares.my-demo.plugin.demo.headers.X-Demo=test
+  - traefik.http.routers.my-app.middlewares=my-demo</code></pre>
+  <h3>Kubernetes</h3>
+  <pre><code>apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: my-demo
+spec:
+  plugin:
+    demo:
+      headers:
+        X-Demo: test</code></pre>
+  <p>Provider plugins are different: they are configured in the static configuration, under <code>providers.plugin</code>, and need no middleware.</p>
+</section>
+<section>
+  <h2>Before using it in production</h2>
+  <ul>
+    <li><strong>One failure affects all.</strong> If a plugin does not load, Traefik disables every plugin. Any router that uses one of their middlewares stops working too. Try it on a test instance and read the startup log.</li>
+    <li><strong>Plugins cost CPU on every request.</strong> With sustained traffic, look at <a href="performance.html">what they cost and how to reduce it</a>.</li>
+    <li><strong>It is third-party code.</strong> It runs inside your proxy and can see your traffic. Read the source, and remember that the rating here measures maintenance, not security.</li>
+    <li><strong>Pin the version and update on purpose.</strong> Read the release notes first: options can change.</li>
+  </ul>
+</section>
+<section>
+  <h2>Private or unpublished plugins</h2>
+  <p>Put the source in <code>./plugins-local/src/</code> followed by its module name, inside the directory where Traefik runs, and declare it without a version:</p>
+  <pre><code>experimental:
+  localPlugins:
+    demo:
+      moduleName: github.com/traefik/plugindemo</code></pre>
+  <p>Traefik will load it from <code>./plugins-local/src/github.com/traefik/plugindemo</code>.</p>
+</section>
+<section>
+  <h2>Official documentation</h2>
+  <p><a href="https://plugins.traefik.io/install">Working with Traefik plugins</a> · <a href="https://doc.traefik.io/traefik/extend/extend-traefik/">Extend Traefik</a></p>
+</section>
+</main>
+<footer>
+  <p>Not affiliated with Traefik Labs. Based on the official documentation for Traefik v3.</p>
+</footer>
+<script type="module" src="common.js"></script>
+</body>
+</html>
