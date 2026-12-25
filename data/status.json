@@ -1008,8 +1008,8 @@
   "since": "2026-12-23"
  },
  "acouvreur/traefik-modsecurity-plugin": {
-  "status": "dormant",
-  "since": "2026-12-23"
+  "status": "abandoned",
+  "since": "2026-12-25"
  },
  "acouvreur/traefik-ondemand-plugin": {
   "status": "archived",
@@ -3222,6 +3222,10 @@
  "simonalong/traefik-plugin-prometheus": {
   "status": "dormant",
   "since": "2026-12-23"
+ },
+ "skaylink/traefik-plugin-request-id-uuidv7": {
+  "status": "active",
+  "since": "2026-12-25"
  },
  "ski-company/traefik-xrealip-fixer": {
   "status": "active",
