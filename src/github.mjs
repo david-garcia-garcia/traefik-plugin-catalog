@@ -8,9 +8,13 @@ const relevantCommits = (nodes) =>
   }));
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export function createClient({ token, fetchImpl = fetch, retryMs = 5000 }) {
+export function createClient({ token, fetchImpl = fetch, retryMs = 5000, limitMs = 60_000 }) {
+  // Shared by all requests: GitHub extends the block if others keep calling during it.
+  let pausedUntil = 0;
   return async function graphql(query, variables = {}) {
+    let limited = 0;
     for (let attempt = 1; ; attempt++) {
+      while (pausedUntil > Date.now()) await sleep(pausedUntil - Date.now());
       let failure;
       try {
         const res = await fetchImpl('https://api.github.com/graphql', {
@@ -24,6 +28,18 @@ export function createClient({ token, fetchImpl = fetch, retryMs = 5000 }) {
           signal: AbortSignal.timeout(60_000),
         });
         if (res.status === 401) throw Object.assign(new Error('GitHub rejected the token'), { fatal: true });
+        // Secondary rate limit (too many requests in a short time): it clears within minutes.
+        if (res.status === 403 || res.status === 429) {
+          const reason = `HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`;
+          if (res.headers.get('x-ratelimit-remaining') === '0' || ++limited === 5) {
+            throw Object.assign(new Error(reason), { fatal: true });
+          }
+          const wait = Number(res.headers.get('retry-after')) * 1000 || limitMs * limited;
+          console.warn(`GitHub asked to slow down, waiting ${Math.round(wait / 1000)} s (${reason})`);
+          pausedUntil = Math.max(pausedUntil, Date.now() + wait);
+          attempt--;
+          continue;
+        }
         const body = res.ok ? await res.json() : null;
         // NOT_FOUND is expected for deleted repos: GitHub returns null for that alias only.
         const errors = (body?.errors ?? []).filter((e) => e.type !== 'NOT_FOUND');

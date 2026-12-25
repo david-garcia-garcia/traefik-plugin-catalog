@@ -178,6 +178,16 @@ test('client retries transient failures', async () => {
   assert.deepEqual(await flaky('{ ok }'), { ok: 1 });
 });
 
+test('client waits out the secondary rate limit, but not forever', async () => {
+  let calls = 0;
+  const busy = createClient({ token: 't', limitMs: 1, fetchImpl: async () => (++calls < 5 ? json({}, 403) : json({ data: { ok: 1 } })) });
+  assert.deepEqual(await busy('{ ok }'), { ok: 1 });
+  calls = 0;
+  const blocked = createClient({ token: 't', limitMs: 1, fetchImpl: async () => (calls++, json({}, 403)) });
+  await assert.rejects(blocked('{ ok }'), /HTTP 403/);
+  assert.equal(calls, 5);
+});
+
 test('only root version tags count as releases', () => {
   const tag = (name, days) => ({ name, target: { committedDate: ago(days) } });
   const raw = (tags) => ({
