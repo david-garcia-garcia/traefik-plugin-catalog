@@ -2172,8 +2172,8 @@
   "since": "2026-12-23"
  },
  "joaquinbejar/traefik-sorrypage": {
-  "status": "active",
-  "since": "2026-12-23"
+  "status": "archived",
+  "since": "2026-12-25"
  },
  "joegarb/traefik-throttle": {
   "status": "active",
@@ -3223,7 +3223,7 @@
   "status": "dormant",
   "since": "2026-12-23"
  },
- "skaylink/traefik-plugin-request-id-uuidv7": {
+ "skaylink/traefik-plugin-x-request-id": {
   "status": "active",
   "since": "2026-12-25"
  },
