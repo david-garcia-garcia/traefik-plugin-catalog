@@ -380,8 +380,8 @@
   "since": "2026-12-23"
  },
  "JonasSchubert/traefik-allow-countries": {
-  "status": "dormant",
-  "since": "2026-12-23"
+  "status": "abandoned",
+  "since": "2026-12-27"
  },
  "JonasSchubert/traefik-block-paths": {
   "status": "abandoned",
@@ -772,8 +772,8 @@
   "since": "2026-12-23"
  },
  "RiskIdent/traefik-remoteaddr-plugin": {
-  "status": "active",
-  "since": "2026-12-23"
+  "status": "slow",
+  "since": "2026-12-27"
  },
  "RiskIdent/traefik-tls-headers-plugin": {
   "status": "active",
@@ -904,8 +904,8 @@
   "since": "2026-12-23"
  },
  "Treblle/TreblleTraefikPluginGo": {
-  "status": "abandoned",
-  "since": "2026-12-23"
+  "status": "archived",
+  "since": "2026-12-27"
  },
  "TreyWW/traefik-plugin-original-host-header": {
   "status": "dormant",
@@ -1022,6 +1022,10 @@
  "adyanth/traefik-container-manager": {
   "status": "abandoned",
   "since": "2026-12-23"
+ },
+ "aeondera/traefik-murmel": {
+  "status": "active",
+  "since": "2026-12-27"
  },
  "agence-gaya/traefik-plugin-blockuseragent": {
   "status": "abandoned",
@@ -1823,10 +1827,6 @@
   "status": "active",
   "since": "2026-12-23"
  },
- "gitmotion/fosrl-badger": {
-  "status": "dormant",
-  "since": "2026-12-23"
- },
  "glefer/sensitive-files-blocker": {
   "status": "abandoned",
   "since": "2026-12-23"
@@ -2186,6 +2186,10 @@
  "jonasehrlich/traefik-plugin-gh-repo-authz": {
   "status": "dormant",
   "since": "2026-12-23"
+ },
+ "jonasha96/mtlsuser": {
+  "status": "active",
+  "since": "2026-12-27"
  },
  "jonathaanhs/traefik-forward-auth-body": {
   "status": "dormant",
