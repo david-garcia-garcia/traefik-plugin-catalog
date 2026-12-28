@@ -3619,6 +3619,10 @@
   "status": "abandoned",
   "since": "2026-12-23"
  },
+ "vpndetection-io/traefik-plugin": {
+  "status": "active",
+  "since": "2026-12-28"
+ },
  "vslinko/secret-auth": {
   "status": "archived",
   "since": "2026-12-23"
