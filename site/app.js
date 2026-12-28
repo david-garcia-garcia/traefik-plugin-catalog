@@ -26,6 +26,14 @@ function ago(date) {
   return relative.format(-Math.round(days / 365), 'year');
 }
 
+/** Like ago, but in minutes and hours for the first two days. */
+function agoPrecise(date) {
+  const minutes = Math.max(0, Math.round((Date.now() - Date.parse(date)) / 6e4));
+  if (minutes < 60) return relative.format(-minutes, 'minute');
+  if (minutes < 48 * 60) return relative.format(-Math.round(minutes / 60), 'hour');
+  return ago(date);
+}
+
 const SVG = 'http://www.w3.org/2000/svg';
 function svg(tag, attributes, ...children) {
   const node = document.createElementNS(SVG, tag);
@@ -200,7 +208,11 @@ try {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const { plugins, generatedAt } = await res.json();
   $('type').append(...[...new Set(plugins.map((p) => p.type))].sort().map((t) => new Option(t, t)));
-  $('updated').textContent = `Updated ${generatedAt.slice(0, 10)}.`;
+  const updated = $('updated').querySelector('time');
+  updated.dateTime = generatedAt;
+  updated.title = new Date(generatedAt).toLocaleString('en', { dateStyle: 'long', timeStyle: 'short' });
+  updated.textContent = agoPrecise(generatedAt);
+  $('updated').hidden = false;
   $('filters').addEventListener('input', () => render(plugins));
   $('filters').addEventListener('submit', (e) => e.preventDefault());
   // Move the focus to the first new card, so keyboard users continue from there.
