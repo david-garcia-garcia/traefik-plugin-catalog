@@ -396,8 +396,8 @@
   "since": "2026-12-23"
  },
  "KCL-Electronics/traefik-cdn-whitelist": {
-  "status": "slow",
-  "since": "2026-12-23"
+  "status": "dormant",
+  "since": "2026-12-28"
  },
  "KaHooli/Traefik-plugin-cloudflare-ddns": {
   "status": "active",
@@ -1524,8 +1524,8 @@
   "since": "2026-12-23"
  },
  "devantage/traefik-anythingllm-oidc-sso": {
-  "status": "active",
-  "since": "2026-12-23"
+  "status": "slow",
+  "since": "2026-12-28"
  },
  "developmentaid-org/denyip": {
   "status": "dormant",
@@ -2812,8 +2812,8 @@
   "since": "2026-12-23"
  },
  "opaas-cloud/traefik-plugin-project-cookie": {
-  "status": "dormant",
-  "since": "2026-12-23"
+  "status": "abandoned",
+  "since": "2026-12-28"
  },
  "opaas-cloud/traefik-plugin-proxy-cookie": {
   "status": "dormant",
@@ -3628,8 +3628,8 @@
   "since": "2026-12-23"
  },
  "vtacquet/redbase-plugin": {
-  "status": "abandoned",
-  "since": "2026-12-23"
+  "status": "archived",
+  "since": "2026-12-28"
  },
  "wartydany/traefik-cn-authz": {
   "status": "slow",
