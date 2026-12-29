@@ -795,6 +795,10 @@
   "status": "dormant",
   "since": "2026-12-23"
  },
+ "SPERIXLABS/edge-guard-traefik": {
+  "status": "active",
+  "since": "2026-12-29"
+ },
  "SchmitzDan/traefik-plugin-cookie-path-prefix": {
   "status": "abandoned",
   "since": "2026-12-23"
@@ -1354,6 +1358,10 @@
  "cin-titus/traefik-gh-oidc": {
   "status": "active",
   "since": "2026-12-23"
+ },
+ "ck1387/luroa-traefik-plugin": {
+  "status": "active",
+  "since": "2026-12-29"
  },
  "clambin/traefik-throttler": {
   "status": "slow",
@@ -3540,8 +3548,8 @@
   "since": "2026-12-23"
  },
  "unsoon/traefik-require-auth-headers": {
-  "status": "dormant",
-  "since": "2026-12-23"
+  "status": "abandoned",
+  "since": "2026-12-29"
  },
  "usalko/swagger-ring": {
   "status": "dormant",
