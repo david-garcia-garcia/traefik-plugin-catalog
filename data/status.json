@@ -1499,6 +1499,10 @@
   "status": "active",
   "since": "2026-12-23"
  },
+ "david-garcia-garcia/traefik-swapheaders": {
+  "status": "active",
+  "since": "2026-12-30"
+ },
  "david831927/smart-ip-allowlist": {
   "status": "active",
   "since": "2026-12-23"
@@ -1630,6 +1634,14 @@
  "edgeflare/traefikopa": {
   "status": "abandoned",
   "since": "2026-12-23"
+ },
+ "edgenative/traefik-geoblock": {
+  "status": "active",
+  "since": "2026-12-30"
+ },
+ "edgenative/traefik-trustgate": {
+  "status": "active",
+  "since": "2026-12-30"
  },
  "eleaven/traedis": {
   "status": "active",
@@ -2083,6 +2095,10 @@
   "status": "abandoned",
   "since": "2026-12-23"
  },
+ "isayme/traefik-plugin-header-rewrite": {
+  "status": "active",
+  "since": "2026-12-30"
+ },
  "isotes/traefik-outgoing-oauth2-cc": {
   "status": "dormant",
   "since": "2026-12-23"
@@ -2220,8 +2236,8 @@
   "since": "2026-12-23"
  },
  "jramsgz/traefik-real-ip": {
-  "status": "slow",
-  "since": "2026-12-23"
+  "status": "dormant",
+  "since": "2026-12-30"
  },
  "juitde/traefik-plugin-fail2ban": {
   "status": "dormant",
@@ -2244,8 +2260,8 @@
   "since": "2026-12-23"
  },
  "k8stooling/traefik-lowercase-response-headers": {
-  "status": "active",
-  "since": "2026-12-23"
+  "status": "slow",
+  "since": "2026-12-30"
  },
  "kadoshita/traefik-plugin-filter-json-body": {
   "status": "slow",
@@ -3394,6 +3410,10 @@
  "tilak999/cf-cache-buster": {
   "status": "slow",
   "since": "2026-12-23"
+ },
+ "tilllt/agent-trap-traefik": {
+  "status": "active",
+  "since": "2026-12-30"
  },
  "tkreiner/traefik-regex-block": {
   "status": "abandoned",
