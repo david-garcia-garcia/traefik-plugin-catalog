@@ -1876,8 +1876,8 @@
   "since": "2026-12-23"
  },
  "grudge007/traefik-geoip2": {
-  "status": "active",
-  "since": "2026-12-23"
+  "status": "slow",
+  "since": "2026-12-31"
  },
  "guarandoo/scanblock": {
   "status": "active",
