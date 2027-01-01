@@ -28,8 +28,8 @@
   "since": "2026-12-23"
  },
  "3amim/ipreroute": {
-  "status": "slow",
-  "since": "2026-12-23"
+  "status": "dormant",
+  "since": "2027-01-01"
  },
  "3rd1t/traefik_login_authorization": {
   "status": "dormant",
@@ -340,8 +340,8 @@
   "since": "2026-12-23"
  },
  "ImDevinC/traefik-k8s-secret-header": {
-  "status": "slow",
-  "since": "2026-12-23"
+  "status": "dormant",
+  "since": "2027-01-01"
  },
  "InCogNiTo124/cow-txt-plugin": {
   "status": "active",
@@ -912,10 +912,6 @@
   "since": "2026-12-27"
  },
  "TreyWW/traefik-plugin-original-host-header": {
-  "status": "dormant",
-  "since": "2026-12-23"
- },
- "TritonNET/ha-auth-middleware": {
   "status": "dormant",
   "since": "2026-12-23"
  },
