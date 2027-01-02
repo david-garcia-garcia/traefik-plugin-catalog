@@ -2275,6 +2275,10 @@
   "status": "active",
   "since": "2026-12-23"
  },
+ "kernelcode0/pangolin-lifecycle-plugin": {
+  "status": "active",
+  "since": "2027-01-02"
+ },
  "killer-djon/traefik-correlation": {
   "status": "abandoned",
   "since": "2026-12-23"
@@ -3152,8 +3156,8 @@
   "since": "2026-12-23"
  },
  "saman-jafari/correlation-id-traefik": {
-  "status": "active",
-  "since": "2026-12-23"
+  "status": "slow",
+  "since": "2027-01-02"
  },
  "samerbahri98/sigv4middleware": {
   "status": "abandoned",
